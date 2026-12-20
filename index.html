@@ -794,7 +794,7 @@ function stripWiki(s){return s.replace(/<ref[^>]*\/>/g,'').replace(/<ref[\s\S]*?
   .replace(/\{\{[^{}]*\}\}/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/'{2,}/g,'').replace(/&nbsp;/g,' ').replace(/\(\s*\)/g,'').replace(/\s+/g,' ').trim();}
 function section(txt,tpl){const i=txt.indexOf('{{'+tpl+'}}');if(i<0)return [];const rest=txt.slice(i+tpl.length+4);const end=rest.search(/\n\{\{[A-ZÄÖÜ][^}|]*\}\}\s*\n|\n=+ /);
   return (end<0?rest:rest.slice(0,end)).split('\n').filter(l=>/^:/.test(l));}
-const links=lines=>uniq(lines.join(' ').match(/\[\[([^\]|#]+)/g)||[]).map(x=>x.slice(2).trim()).filter(x=>!/:/.test(x));
+const links=lines=>uniq(lines.join(' ').replace(/\{\{K\|[^}]*\}\}/g,'').replace(/\{\{[^}]*\}\}/g,'').match(/\[\[([^\]|#]+)/g)||[]).map(x=>x.slice(2).trim()).filter(x=>!/:/.test(x));
 function tplParams(txt,name){const i=txt.indexOf('{{'+name);if(i<0)return null;let d=0,j=i;for(;j<txt.length;j++){if(txt.startsWith('{{',j)){d++;j++;}else if(txt.startsWith('}}',j)){d--;j++;if(!d)break;}}
   const body=txt.slice(i+2,j-1),o={};body.split(/\n\s*\|/).slice(1).forEach(p=>{const k=p.indexOf('=');if(k>0)o[p.slice(0,k).trim()]=p.slice(k+1).trim();});return o;}
 function nums(s){const out=[];s.split(/,\s*/).forEach(r=>{const m=r.match(/^(\d+)[a-z]?\s*[–-]\s*(\d+)/);if(m)for(let i=+m[1];i<=+m[2];i++)out.push(String(i));else{const n=r.match(/\d+/);if(n)out.push(n[0]);}});return out;}
@@ -823,12 +823,12 @@ function parseEntry(title,wt){
     if(ad)e.adj={pos:ad['Positiv'],komp:ad['Komparativ'],sup:ad['Superlativ']};
     const rawB=section(p,'Bedeutungen');
     e.labels=uniq([].concat(...rawB.map(l=>(l.match(/\{\{K\|([^}]*)\}\}/g)||[]).map(k=>kTpl(k.slice(4,-2))).reduce((a,x)=>a.concat(x),[]))).concat(...rawB.map(l=>(l.match(/\{\{(ugs\.|gehoben|geh\.|veraltet|salopp|derb|fachspr\.|österr\.|schweiz\.|südd\.|norddt\.|refl\.|trans\.|intrans\.)\}\}/g)||[]).map(x=>x.slice(2,-2)))));
-    e.senses=rawB.map(l=>{const n=(l.match(/^:\s*\[(\d+)/)||[])[1]||'';return {n,de:stripWiki(l.replace(/^:\s*(\[\d[^\]]*\])?\s*/,''))};}).filter(s=>s.de).slice(0,6);
-    e.ex=section(p,'Beispiele').map(l=>stripWiki(l.replace(/^:\s*(\[\d[^\]]*\])?\s*/,''))).filter(x=>x.length>3).slice(0,3);
+    e.senses=rawB.map(l=>{const n=/^::/.test(l)?'':(l.match(/^:\s*\[(\d+)/)||[])[1]||'';return {n,de:stripWiki(l.replace(/^:+\s*(\[\d[^\]]*\])?\s*/,''))};}).filter(s=>s.de).slice(0,6);
+    e.ex=section(p,'Beispiele').map(l=>stripWiki(l.replace(/^:+\s*(\[\d[^\]]*\])?\s*/,''))).filter(x=>x.length>3).slice(0,3);
     e.fam=links(section(p,'Wortbildungen')).slice(0,16);
     e.syn=links(section(p,'Synonyme').concat(section(p,'Sinnverwandte Wörter'))).filter(x=>x!==title).slice(0,12);
     e.ant=links(section(p,'Gegenwörter')).slice(0,8);
-    const ph=ls=>uniq([].concat(...ls.map(l=>stripWiki(l.replace(/^:\s*(\[\d[^\]]*\])?\s*/,'')).split(/\s*[,;]\s+/)))).filter(x=>x.length>2&&x.length<70);
+    const ph=ls=>uniq([].concat(...ls.map(l=>stripWiki(l.replace(/^:+\s*(\[\d[^\]]*\])?\s*/,'')).split(/\s*[,;]\s+/)))).filter(x=>x.length>2&&x.length<70);
     e.kw=ph(section(p,'Charakteristische Wortkombinationen')).slice(0,8);
     e.idioms=ph(section(p,'Redewendungen')).slice(0,5);
     const en=trBySense(p,'en'),mr=trBySense(p,'mr');e.en=en.all;e.enBy=en.by;e.mr=mr.all;
@@ -851,7 +851,8 @@ async function lookup(q){
   entries=entries.filter((e,i)=>entries.findIndex(x=>x.title===e.title)===i);
   for(const e of entries){const isForm=p=>/(Form|Partizip I+|Komparativ|Superlativ|Erweiterte Infinitive?)$/.test(p.pos);e.pos=e.ref?e.pos.filter(p=>!isForm(p)):e.pos.filter(p=>!isForm(p)||p.senses.length>1);
     if(e.ref&&!e.pos.length){try{const m2=await wikiFetch([e.ref]);if(m2[e.ref]){const b=parseEntry(e.ref,m2[e.ref]);if(b)e.base=b;}}catch(x){}}}
-  const flat=entries.map(e=>e.base?Object.assign({},e.base,{from:e.title}):e).filter(e=>e.pos.length);
+  let flat=entries.map(e=>e.base?Object.assign({},e.base,{from:e.title}):e).filter(e=>e.pos.length);
+  if(flat.some(e=>e.title===q&&!e.from))flat=flat.filter(e=>!e.from||e.from===q);
   const res={q,t:Date.now(),entries:flat,err};
   let en=[],mr=[];flat.forEach(e=>e.pos.forEach(p=>{en=en.concat(p.en);mr=mr.concat(p.mr);}));
   const word=flat.length?flat[0].title:q;
@@ -923,7 +924,7 @@ function vparts(e,p){const v=p.verb||{},inf=e.title;const er=(v.er||'').trim().s
   return {v,inf,prefix,core,stem,ich:sp(v.ich),du:sp(v.du),er:sp((v.er||'').replace(/^(er|sie|es)\s+/,'')),prat:sp(v.prat),p2:v.p2||'',aux:/sein/.test(v.hv||'')&&!/haben/.test(v.hv||'')?'sein':'haben'};}
 function verbRules(e,p){const x=vparts(e,p),R=[],L=['perfekt'];if(!p.verb)return {R,L,table:''};
   const pr=x.prat.m,reg=pr===x.stem+'te'||pr===x.stem+'ete';
-  if(pr&&x.p2){if(reg)R.push(`<b>Regular verb:</b> past = stem + -te (ich ${esc(pr)}), participle = ge- + stem + -t (${esc(x.p2)}).`);
+  if(pr&&x.p2){if(reg)R.push(`<b>Regular verb:</b> past = stem + -te (ich ${esc(pr)}), participle ends in -t (${esc(x.p2)}).`);
     else if(/t$/.test(x.p2))R.push(`<b>Mixed verb:</b> -te endings, but the stem changes: ${esc(x.inf)} – ${esc(x.v.prat)} – ${esc(x.p2)}.`);
     else R.push(`<b>Irregular verb:</b> the stem changes. Learn the three forms: <b>${esc(x.inf)} – ${esc(x.v.prat)} – ${esc(x.p2)}</b>.`);}
   const du=x.du.m;if(du&&du!==x.stem+'st'&&du!==x.stem+'est'&&du!==x.stem+'t'&&!['sein','haben','werden','wissen'].concat(MODALS).includes(x.core)){
