@@ -259,13 +259,14 @@ async function ltCheck(text){
   if(r.status===429)throw new Error('Too many requests – wait a minute');
   if(!r.ok)throw new Error('Service answered '+r.status);
   const j=await r.json();
-  return j.matches.filter(m=>m.rule.category.id!=='TYPOGRAPHY').map(m=>({off:m.offset,len:m.length,msg:m.message,reps:m.replacements.slice(0,3).map(x=>x.value),cat:m.rule.category.id,rule:m.rule.id,src:'lt',unsure:/^(Bitte prüfen|Prüfen Sie|Meinten Sie|Möglicherweise|Eventuell|Möglicher)/.test(m.message)&&m.rule.category.id!=='TYPOS'}));}
+  return j.matches.filter(m=>m.rule.category.id!=='TYPOGRAPHY').map(m=>({off:m.offset,len:m.length,msg:m.message,reps:m.replacements.slice(0,3).map(x=>x.value),cat:m.rule.category.id,rule:m.rule.id,src:'lt',unsure:/^(Bitte prüfen|Prüfen Sie|Meinten Sie|Möglicherweise|Eventuell|Möglicher)/.test(m.message)}));}
 
 /* ================= ANALYSIS ================= */
 let cur={issues:[],text:''};
 const sentOf=(text,off)=>{let a=off;while(a>0&&!/[.!?\n]/.test(text[a-1]))a--;let b=off;while(b<text.length&&!/[.!?\n]/.test(text[b]))b++;return [a,Math.min(text.length,b+1)];};
 function ctxHtml(text,off,len,cls){const [a,b]=sentOf(text,off);return esc(text.slice(a,off)).trimStart()+`<mark class="${cls||''}">${esc(text.slice(off,off+len))}</mark>`+esc(text.slice(off+len,b));}
 function mergeIssues(lt,loc,text){
+  lt=lt.filter(i=>{if(!i.unsure)return true;const w=text.slice(i.off,i.off+i.len);return !lt.some(o=>o!==i&&o.msg.includes('‚'+w+'‘'));});
   const toks=S.bank.map(b=>nz(b.w).split(/\s+/)).reduce((a,x)=>a.concat(x),[]);
   let all=loc.slice();
   lt.forEach(i=>{if(loc.some(l=>i.off<l.off+l.len&&i.off+i.len>l.off))return;
