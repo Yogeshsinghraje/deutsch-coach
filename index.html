@@ -93,6 +93,16 @@ table.t{border-collapse:collapse;width:100%;font-size:14px;background:var(--card
 <div id="viewerWarn"></div>
 <div id="work" class="card"></div>
 <div id="result"></div>
+<details class="card" id="bkBox" style="margin-top:20px">
+ <summary>💾 Backup &amp; restore <span class="muted small" id="bkc"></span></summary>
+ <p class="small muted">Your history, word bank, dictionary searches and chat are saved only in this browser. Make a backup to move them to another phone, computer or browser – or to keep them safe.</p>
+ <div class="row"><button class="btn" data-a="bkdl">⬇ Download backup file</button><button class="btn alt" data-a="bkcopy">📋 Copy backup</button></div>
+ <h3 style="margin-top:14px">Restore</h3>
+ <p class="small muted">Restoring <b>adds</b> the backup to what is already here – nothing is deleted.</p>
+ <div class="row"><label class="btn alt" style="cursor:pointer">⬆ Choose backup file<input type="file" id="bkfile" accept=".json,application/json,text/plain" hidden></label></div>
+ <textarea id="bkta" style="min-height:80px;margin-top:8px" placeholder="…or paste a copied backup here"></textarea>
+ <div class="row" style="margin-top:6px"><button class="btn alt" data-a="bkpaste">Restore pasted backup</button></div>
+</details>
 </div>
 <div id="toast"></div>
 
@@ -1106,7 +1116,26 @@ function renderDict(){const L=S.dlang||'auto';
   $('#dflt').addEventListener('input',e=>{dFilter=e.target.value;renderDHist();});
   renderDHist();}
 
-renderBank();renderWork();renderHist();
+/* ================= BACKUP & RESTORE ================= */
+function bkCount(){const x=$('#bkc');if(x)x.textContent='('+S.hist.length+' sessions · '+S.dict.length+' words looked up · '+S.bank.length+' bank words)';}
+function bkData(){return JSON.stringify({app:'deutsch-coach',v:1,saved:new Date().toISOString(),data:S});}
+ACT.bkdl=()=>{try{const b=new Blob([bkData()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);const d=new Date();a.download='deutsch-coach-backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast('Backup downloaded');}catch(e){toast('Download failed – use Copy backup');}};
+ACT.bkcopy=async()=>{try{await navigator.clipboard.writeText(bkData());toast('Backup copied – paste it where you want to restore');}catch(e){$('#bkta').value=bkData();$('#bkta').select();toast('Select all and copy the text in the box');}};
+function bkRestore(txt){let j;try{j=JSON.parse(txt);}catch(e){toast('That is not a valid backup');return;}
+  const B=j&&j.data?j.data:j;if(!B||typeof B!=='object'||!('hist' in B||'bank' in B||'dict' in B)){toast('That is not a Deutsch-Coach backup');return;}
+  const n0={h:S.hist.length,d:S.dict.length,b:S.bank.length};
+  (B.bank||[]).forEach(e=>addEntry(e));
+  S.ignore=[...new Set((S.ignore||[]).concat(B.ignore||[]))];
+  const hid=new Set(S.hist.map(e=>e.id));(B.hist||[]).forEach(e=>{if(e&&!hid.has(e.id))S.hist.push(e);});S.hist.sort((a,b)=>(b.t||0)-(a.t||0));if(S.hist.length>200)S.hist.length=200;
+  const dk=new Set(S.dict.map(x=>(x.q||'').toLowerCase()));(B.dict||[]).forEach(x=>{if(x&&!dk.has((x.q||'').toLowerCase())){S.dict.push(x);dk.add((x.q||'').toLowerCase());}});S.dict.sort((a,b)=>(b.t||0)-(a.t||0));if(S.dict.length>300)S.dict.length=300;
+  if(!(S.chat&&S.chat.length)&&B.chat)S.chat=B.chat;
+  ['speak','write'].forEach(k=>{if(B.draft&&B.draft[k]&&!(S.draft[k]||'').trim())S.draft[k]=B.draft[k];});
+  save();renderBank();renderHist();bkCount();if(mode==='dict')renderDict();else if(mode==='gram')renderGrammar();else renderWork();
+  toast('Restored: +'+(S.hist.length-n0.h)+' sessions, +'+(S.dict.length-n0.d)+' words looked up, +'+(S.bank.length-n0.b)+' bank words');$('#bkta').value='';}
+ACT.bkpaste=()=>bkRestore($('#bkta').value);
+document.addEventListener('change',e=>{if(e.target.id==='bkfile'&&e.target.files[0]){const r=new FileReader();r.onload=()=>bkRestore(String(r.result));r.readAsText(e.target.files[0]);e.target.value='';}});
+document.addEventListener('toggle',e=>{if(e.target.id==='bkBox')bkCount();},true);
+renderBank();renderWork();renderHist();bkCount();
 if(IN_VIEWER&&/; wv\)/.test(navigator.userAgent))$('#viewerWarn').innerHTML=`<div class="banner">📱 This file is open in an in-app viewer. Internet (dictionary, grammar check), the microphone and saving may not work here. ${HOWTO}</div>`;
 </script>
 </body>
