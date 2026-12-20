@@ -849,7 +849,7 @@ async function lookup(q){
   let map={},err='';try{map=await wikiFetch(cands);}catch(e){err=e.name==='AbortError'?'timeout':(e.message||'offline');}
   let entries=cands.map(t=>map[t]?parseEntry(t,map[t]):null).filter(e=>e&&(e.pos.length||e.ref));
   entries=entries.filter((e,i)=>entries.findIndex(x=>x.title===e.title)===i);
-  for(const e of entries){e.pos=e.pos.filter(p=>!/Form$/.test(p.pos)||p.senses.length>1);
+  for(const e of entries){const isForm=p=>/(Form|Partizip I+|Komparativ|Superlativ|Erweiterte Infinitive?)$/.test(p.pos);e.pos=e.ref?e.pos.filter(p=>!isForm(p)):e.pos.filter(p=>!isForm(p)||p.senses.length>1);
     if(e.ref&&!e.pos.length){try{const m2=await wikiFetch([e.ref]);if(m2[e.ref]){const b=parseEntry(e.ref,m2[e.ref]);if(b)e.base=b;}}catch(x){}}}
   const flat=entries.map(e=>e.base?Object.assign({},e.base,{from:e.title}):e).filter(e=>e.pos.length);
   const res={q,t:Date.now(),entries:flat,err};
@@ -887,7 +887,8 @@ function parseEn(title,wt,sub){
 async function enLookup(q){q=q.trim();const cands=uniq([q,q.toLowerCase()]);let map={},err='';
   try{map=await wikiFetch(cands,'en');}catch(e){err=e.name==='AbortError'?'timeout':(e.message||'offline');}
   let r=null;for(const t of cands)if(map[t]){r=parseEn(t,map[t]);if(r)break;}
-  if(r&&r.sub&&!r.trans.length){try{const m2=await wikiFetch([r.title+'/translations'],'en');const tx=m2[r.title+'/translations'];if(tx){const r2=parseEn(r.title,tx);if(r2)r.trans=r2.trans;}}catch(e){}}
+  if(r&&r.sub){try{const m2=await wikiFetch([r.title+'/translations'],'en');const tx=m2[r.title+'/translations'];if(tx){const r2=parseEn(r.title,tx);if(r2){const seen=new Set(r2.trans.map(t=>t.pos+'|'+t.gloss));r.trans=r2.trans.concat(r.trans.filter(t=>!seen.has(t.pos+'|'+t.gloss)));}}}catch(e){}}
+  if(r&&r.trans.length&&r.pos.length){const ord=r.pos.map(p=>p.pos);r.trans.sort((a,b)=>{const ia=ord.indexOf(a.pos),ib=ord.indexOf(b.pos);return (ia<0?99:ia)-(ib<0?99:ib);});}
   if(r&&!r.trans.length&&!err){const t=await mm(q,'en|de');if(t)r.mt=t;}
   if(!r&&!err){const t=await mm(q,'en|de');if(t)r={title:q,pos:[],syn:[],ant:[],trans:[],mt:t};}
   return {r,err};}
@@ -928,7 +929,7 @@ function verbRules(e,p){const x=vparts(e,p),R=[],L=['perfekt'];if(!p.verb)return
   const du=x.du.m;if(du&&du!==x.stem+'st'&&du!==x.stem+'est'&&du!==x.stem+'t'&&!['sein','haben','werden','wissen'].concat(MODALS).includes(x.core)){
     let c='irregular present forms';if(/ä/.test(du)&&!/ä/.test(x.stem))c='a → ä';else if(/ie/.test(du)&&!/ie/.test(x.stem))c='e → ie';else if(/i/.test(du)&&/e/.test(x.stem))c='e → i';
     R.push(`<b>Vowel change in the present (${c}):</b> only for du and er/sie/es – du ${esc(du)}, er ${esc(x.er.m)}. The other forms are normal.`);}
-  if(x.prefix){R.push(`<b>Separable verb</b> (prefix „${esc(x.prefix)}-“): in a main clause the prefix goes to the END – „Ich ${esc(x.ich.m)} heute ${esc(x.prefix)}.“ In a weil/dass clause it stays together: „…, weil ich heute ${esc(x.inf)}.“ Perfekt: ge in the middle (${esc(x.p2)}).`);L.push('trennbar');}
+  if(x.prefix){R.push(`<b>Separable verb</b> (prefix „${esc(x.prefix)}-“): in a main clause the prefix goes to the END – „Ich ${esc(x.ich.m)} … heute ${esc(x.prefix)}.“ In a weil/dass clause it stays together: „…, weil ich heute ${esc(x.prefix+x.ich.m)}.“ Perfekt: ge in the middle (${esc(x.p2)}).`);L.push('trennbar');}
   else if(/^(be|emp|ent|er|miss|ver|zer)/.test(x.inf)&&x.p2&&!/^ge/.test(x.p2)){R.push(`<b>Inseparable prefix:</b> the verb never splits and the participle has no ge- (${esc(x.p2)}).`);L.push('trennbar');}
   else if(/ieren$/.test(x.inf))R.push(`<b>-ieren verb:</b> no ge- in the participle (${esc(x.p2)}).`);
   if(x.v.hv2||/haben.*sein|sein.*haben/.test(x.v.hv||''))R.push('<b>Perfekt with haben OR sein:</b> sein for movement (Ich bin nach Berlin gefahren), haben with a direct object (Ich habe das Auto gefahren).');
