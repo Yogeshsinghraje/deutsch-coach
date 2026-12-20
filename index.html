@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deutsch-Coach – Sprechen & Schreiben</title>
+<style>
+:root{--bg:#f4f7f8;--card:#fff;--ink:#17323a;--muted:#5f7780;--brand:#0f7c80;--brand-d:#0a5c60;--brand-l:#e3f4f4;--good:#2a9d5c;--good-l:#e2f5ea;--bad:#d14343;--bad-l:#fbe9e9;--warn-l:#fff4dc;--line:#d9e6e8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1c20;--card:#17292f;--ink:#e6f1f2;--muted:#93aab1;--brand:#3cc0c4;--brand-d:#7fdfe2;--brand-l:#183a40;--good:#4ec585;--good-l:#17382a;--bad:#f07272;--bad-l:#3e1f21;--warn-l:#3b3217;--line:#264048}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+#app{max-width:800px;margin:0 auto;padding:12px 14px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0 12px}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:.2em 0 .5em}h3{font-size:16px;margin:.2em 0 .4em}
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:9px 12px}
+select{padding:6px 10px}
+input[type=text],textarea{width:100%}
+textarea{min-height:190px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tab{flex:1 1 140px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:12px;border-radius:14px;font:700 16px system-ui;cursor:pointer}
+.tab.on{background:var(--brand);border-color:var(--brand);color:#fff}
+button.btn{border:0;background:var(--brand);color:#fff;font:600 15px system-ui;padding:10px 16px;border-radius:12px;cursor:pointer}
+button.btn:hover{background:var(--brand-d)}button.btn:disabled{opacity:.5;cursor:wait}
+button.btn.alt{background:var(--brand-l);color:var(--brand-d)}
+button.btn.red{background:var(--bad)}
+button.sm{border:0;background:var(--brand-l);color:var(--brand-d);font:600 13px system-ui;padding:5px 10px;border-radius:99px;cursor:pointer}
+button.sm.ok{background:var(--good);color:#fff}
+button.sm.x{background:transparent;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--muted)}.small{font-size:13px}
+summary{cursor:pointer;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chip{padding:4px 11px;border-radius:99px;background:var(--brand-l);color:var(--brand-d);font-size:14px;border:1px solid transparent}
+.chip.used{background:var(--good-l);color:var(--good);border-color:var(--good)}
+.issue,.sug{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.issue{border-left:5px solid var(--bad)}
+.sug{border-left:5px solid var(--brand)}
+.ctx{font-size:15px;margin-bottom:6px}
+mark{background:var(--bad-l);color:var(--bad);border-radius:4px;padding:0 3px;font-weight:600}
+mark.g{background:var(--brand-l);color:var(--brand-d)}
+.fix b{color:var(--good)}
+.why{font-size:14px;color:var(--muted);margin-top:4px}
+.altw{display:inline-flex;gap:4px;align-items:center;margin:3px 6px 3px 0;padding:3px 10px;background:var(--brand-l);border-radius:99px;font-size:14px}
+.altw.bank{background:var(--good-l);color:var(--good);font-weight:600}
+.banner{background:var(--warn-l);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.stat{background:var(--brand-l);border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font-size:22px}
+.timer{font-variant-numeric:tabular-nums;font-weight:700}
+.rec{width:12px;height:12px;border-radius:50%;background:var(--bad);display:inline-block;animation:p 1s infinite}
+@keyframes p{50%{opacity:.25}}
+.pair{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pair:last-child{border-bottom:0}.pair>div{flex:1}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#17323a;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+#toast.on{opacity:1}
+.corr{white-space:pre-wrap;background:var(--good-l);border-radius:12px;padding:12px}
+.chat{display:flex;flex-direction:column;gap:10px;max-height:62vh;min-height:260px;overflow:auto;padding:4px 2px;margin-top:10px}
+.bub{max-width:92%;padding:10px 13px;border-radius:16px}
+.bub.them{background:var(--brand-l);align-self:flex-start;border-bottom-left-radius:4px}
+.bub.me{background:var(--brand);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.bub ul,.bub ol{padding-left:18px}
+.dl{margin-top:10px}
+a{color:var(--brand-d)}
+.pill{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:600 13px system-ui}
+.pill.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+table.t{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}table.t td,table.t th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+</style>
+</head>
+<body>
+<div id="app">
+<header><h1>🇩🇪 Deutsch-Coach</h1><label class="small muted">My level <select id="lvl"><option>A2</option><option>B1</option><option>B2</option></select></label></header>
+
+<details class="card" id="bankBox">
+ <summary>📚 My word bank <span class="muted small" id="bc"></span></summary>
+ <p class="small muted">The coach pushes you to use these words and flags them when they fit. Optional: add the simple word they should replace.</p>
+ <div class="row"><input type="text" id="bw" placeholder="German word, e.g. ausgezeichnet" style="flex:2;min-width:150px"><input type="text" id="bm" placeholder="Meaning (optional)" style="flex:1;min-width:110px"><input type="text" id="br" placeholder="Replaces… e.g. sehr gut, toll" style="flex:1;min-width:130px"><button class="btn" data-a="badd">Add</button></div>
+ <details style="margin-top:10px"><summary class="small">Paste many words at once</summary>
+  <textarea id="bbulk" style="min-height:90px;margin-top:6px" placeholder="One per line:&#10;ausgezeichnet - excellent | sehr gut, toll&#10;das Feuerwerk - fireworks&#10;gemeinsam - together | zusammen"></textarea>
+  <div class="row" style="margin-top:6px"><button class="btn alt" data-a="bbulkgo">Add these</button><button class="btn alt" data-a="bsample">Load sample: Diwali words</button><button class="btn alt" data-a="bcopy">Copy my list</button></div></details>
+ <div id="blist" style="margin-top:10px"></div>
+</details>
+
+<details class="card" id="histBox">
+ <summary>🕘 History <span class="muted small" id="hc"></span></summary>
+ <div id="hsum" class="small" style="margin-top:6px"></div>
+ <div id="hlist"></div>
+ <div class="row" style="margin-top:8px"><button class="btn alt" data-a="hexp">Copy all</button><button class="btn alt" data-a="hclear" id="hclr">Delete all</button></div>
+</details>
+
+<div class="tabs"><button class="tab on" data-a="tab" data-t="speak">🎤 Sprechen</button><button class="tab" data-a="tab" data-t="write">✍️ Schreiben</button><button class="tab" data-a="tab" data-t="dict">📖 Wörterbuch</button><button class="tab" data-a="tab" data-t="gram">💬 Grammatik</button></div>
+<div id="viewerWarn"></div>
+<div id="work" class="card"></div>
+<div id="result"></div>
+</div>
+<div id="toast"></div>
+
+<script>
+'use strict';
+const $=(s,e)=>(e||document).querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='deutschCoach.v1';
+let S={level:'B1',bank:[],ignore:[],hist:[],dict:[],chat:[],dlang:'auto',draft:{speak:'',write:''},topic:{speak:'',write:''}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const ACT={};
+const IN_VIEWER=/; wv\)|Version\/[\d.]+ Chrome\/[\d.]+ Mobile/.test(navigator.userAgent)&&!/SamsungBrowser|EdgA|OPR|Firefox/.test(navigator.userAgent);
+const HOWTO=`<b>How to open it in Chrome (Android):</b><ol style="margin:4px 0 0 18px;padding:0"><li>Open the <b>Files</b> app → <b>Downloads</b> (or wherever the file is).</li><li>Tap the three dots ⋮ next to the file → <b>Open with</b> → <b>Chrome</b>.</li><li>If Chrome isn't offered: open Chrome and type <b>file:///sdcard/Download/</b> in the address bar, then tap the file.</li><li>In Chrome: ⋮ → <b>Add to Home screen</b> to get an app icon.</li></ol>`;
+function netHelp(err){return `<div class="banner">⚠️ <b>Couldn't reach the online dictionary</b>${err?' ('+esc(err)+')':''}.<br>${IN_VIEWER?'You are using an in-app file viewer (Gmail, Files or “Web content”). These viewers <b>block internet access</b> for downloaded files, even when your phone is online.':'Check that you are online. If you opened the file from Gmail or the Files app, that viewer may block internet access.'}<div style="margin-top:6px">${HOWTO}</div><div class="small" style="margin-top:6px">Words you looked up before are still in the history.</div></div>`;}
+let mode='speak';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800);}
+
+/* ================= WORD BANK ================= */
+const nz=s=>s.toLowerCase().replace(/\(.*?\)/g,'').replace(/^(der|die|das|ein|eine|sich)\s+/,'').trim();
+const tokens=t=>(t.toLowerCase().match(/[\p{L}]+/gu)||[]);
+function usedWord(entry,toks){
+  const parts=nz(entry.w).split(/\s+/).filter(p=>p.length>2);if(!parts.length)return false;
+  return parts.every(p=>{const stem=p.length>4?p.slice(0,Math.max(4,p.length-2)):p;return toks.some(x=>x.startsWith(stem));});}
+function parseLine(line){line=line.trim();if(!line)return null;const [left,right]=line.split('|');
+  const bits=left.split(/\s+[-–=]\s+/);const w=bits[0].trim();if(!w)return null;
+  return {w,m:(bits[1]||'').trim(),r:right?right.split(',').map(x=>x.trim()).filter(Boolean):[]};}
+function addEntry(e){if(!e||S.bank.some(b=>nz(b.w)===nz(e.w)))return false;S.bank.push(e);return true;}
+function renderBank(){$('#bc').textContent='('+S.bank.length+' words)';
+  $('#blist').innerHTML=S.bank.length?S.bank.map((b,i)=>`<div class="pair"><div><b>${esc(b.w)}</b> <span class="muted">${esc(b.m)}</span>${b.r&&b.r.length?`<div class="small muted">replaces: ${esc(b.r.join(', '))}</div>`:''}</div><button class="sm" data-a="bsay" data-t="${esc(b.w)}">🔊</button><button class="sm x" data-a="bdel" data-i="${i}">✕</button></div>`).join(''):'<p class="muted small">No words yet. Add some, or load the sample Diwali list.</p>';
+  renderChips();save();}
+ACT.badd=()=>{const w=$('#bw').value.trim();if(!w)return;addEntry({w,m:$('#bm').value.trim(),r:$('#br').value.split(',').map(x=>x.trim()).filter(Boolean)});$('#bw').value=$('#bm').value=$('#br').value='';renderBank();};
+ACT.bbulkgo=()=>{let n=0;$('#bbulk').value.split('\n').forEach(l=>{if(addEntry(parseLine(l)))n++;});$('#bbulk').value='';toast(n+' words added');renderBank();};
+ACT.bsample=()=>{`das Lichterfest - festival of lights
+die Öllampe - oil lamp
+das Feuerwerk - fireworks
+die Süßigkeiten - sweets
+die Verwandten - relatives | meine Familie
+festlich - festive | schön
+begehen - to celebrate (formal) | feiern
+anschließend - afterwards | dann, danach
+gemeinsam - together | zusammen
+ausgezeichnet - excellent | sehr gut, toll
+dekorieren - to decorate
+sich versammeln - to gather
+die Vorbereitung - preparation
+beleuchten - to light up
+die Rangoli - rangoli (floor pattern)
+schenken - to give as a gift`.split('\n').forEach(l=>addEntry(parseLine(l)));renderBank();toast('Sample words loaded');};
+ACT.bcopy=()=>{const t=S.bank.map(b=>b.w+(b.m?' - '+b.m:'')+(b.r&&b.r.length?' | '+b.r.join(', '):'')).join('\n');try{navigator.clipboard.writeText(t);toast('Copied');}catch(e){toast('Copy failed');}};
+ACT.bdel=t=>{S.bank.splice(+t.dataset.i,1);renderBank();};
+ACT.bsay=t=>speak(t.dataset.t);
+ACT.baddsug=t=>{if(addEntry({w:t.dataset.w,m:'',r:[t.dataset.f]})){toast('Added to your word bank');renderBank();}};
+
+/* ================= SPEECH ================= */
+function speak(text,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=rate||.92;const v=speechSynthesis.getVoices().find(v=>/^de/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){toast('Speech not supported here');}}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/[^\p{L}0-9 ]/gu,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=[];for(let i=0;i<=a.length;i++)m[i]=[i];for(let j=1;j<=b.length;j++)m[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)m[i][j]=Math.min(m[i-1][j]+1,m[i][j-1]+1,m[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return m[a.length][b.length];}
+function compare(target,heard){const tw=norm(target).split(' '),hw=norm(heard).split(' ');let ok=0;const miss=[];tw.forEach(w=>{if(hw.some(h=>h===w||(w.length>4&&lev(w,h)<=1)))ok++;else miss.push(w);});return {pct:Math.round(ok/tw.length*100),miss};}
+function listenOnce(target,cb){if(!SR){cb(null);return;}const r=new SR();r.lang='de-DE';r.maxAlternatives=3;let got=false;
+  r.onresult=e=>{got=true;let best=null;for(let i=0;i<e.results[0].length;i++){const s=compare(target,e.results[0][i].transcript);if(!best||s.pct>best.pct)best=s;}cb(best);};
+  r.onerror=()=>{if(!got)cb(null);};r.onend=()=>{if(!got)cb(null);};try{r.start();}catch(e){cb(null);}}
+
+/* ================= UPGRADE DICTIONARY (level-aware) ================= */
+const LEVELS=['A2','B1','B2'];
+const ALLOW={A2:['B1'],B1:['B1','B2'],B2:['B2']};
+const GOAL={A2:40,B1:80,B2:150};
+const UP=[];
+function U(p,from,alts,lvl,ex,min){UP.push({re:new RegExp('(?<![\\p{L}])(?:'+p+')(?![\\p{L}])','giu'),from,alts,lvl,ex,min:min||1});}
+U('sehr gut','sehr gut',['ausgezeichnet','hervorragend','großartig'],'B1','Das Essen war ausgezeichnet.');
+U('super|toll','toll / super',['großartig','wunderbar','fantastisch'],'B1','Das Feuerwerk war großartig.');
+U('schön(?:e|er|es|en|em)?','schön',['herrlich','wunderschön','prächtig','festlich (festival)'],'B1','Die Stadt war herrlich beleuchtet.');
+U('gut(?:e|er|es|en|em)?','gut',['hervorragend','ausgezeichnet','angenehm','lecker (food)'],'B1','Das Essen war hervorragend.',2);
+U('schlecht(?:e|er|es|en|em)?','schlecht',['furchtbar','schrecklich','unangenehm'],'B1','Das Wetter war furchtbar.');
+U('groß(?:e|er|es|en|em)?','groß',['riesig','gewaltig','beträchtlich'],'B1','Es gab ein riesiges Feuerwerk.');
+U('klein(?:e|er|es|en|em)?','klein',['winzig','bescheiden','überschaubar'],'B1','Das Dorf ist winzig.');
+U('viele Leute|viele Menschen','viele Leute',['zahlreiche Menschen','eine Menge Leute','viele Besucher'],'B1','Zahlreiche Menschen versammelten sich auf der Straße.');
+U('Leute','Leute',['Menschen','Personen'],'B1','Die Menschen schmückten ihre Häuser.');
+U('und dann|dann','dann',['danach','anschließend','daraufhin','später'],'B1','Anschließend haben wir gemeinsam gegessen.',2);
+U('am Ende','am Ende',['schließlich','zum Schluss','abschließend'],'B1','Zum Schluss gab es ein Feuerwerk.');
+U('am Anfang','am Anfang',['zunächst','zuerst','zu Beginn'],'B1','Zunächst haben wir das Haus geputzt.');
+U('auch','auch',['außerdem','zudem','ebenfalls','darüber hinaus'],'B1','Außerdem haben wir Süßigkeiten verschenkt.',3);
+U('aber','aber',['jedoch','allerdings','dennoch'],'B1','Es war anstrengend, aber schön → Es war anstrengend, jedoch wunderbar.',3);
+U('weil','weil',['da (Satzanfang)','denn (Hauptsatz)'],'B1','Da es regnete, blieben wir zu Hause.',3);
+U('und','und',['sowie','außerdem','sowohl … als auch'],'B2','Wir haben sowohl gekocht als auch dekoriert.',6);
+U('mach(?:e|st|t|en|te|ten)|gemacht','machen',['unternehmen (trips)','veranstalten (parties)','zubereiten (food)','erledigen (tasks)','besichtigen (sights)'],'B1','Wir haben einen Ausflug unternommen. / Wir haben ein Fest veranstaltet.');
+U('seh(?:e|en|t)|sah(?:en)?|gesehen','sehen',['bewundern','erleben','beobachten','besichtigen'],'B1','Wir haben das Feuerwerk bewundert.');
+U('ess(?:e|en|t)|aß|aßen|gegessen','essen',['probieren','genießen','verspeisen','sich schmecken lassen'],'B1','Wir haben viele Süßigkeiten probiert.');
+U('sag(?:e|st|t|en|te|ten)|gesagt','sagen',['erzählen','berichten','erklären','mitteilen'],'B1','Er hat von seiner Reise erzählt.');
+U('ich denke|ich glaube','ich denke / glaube',['meiner Meinung nach','ich bin der Meinung, dass','ich finde, dass'],'B1','Meiner Meinung nach ist das Fest sehr wichtig.');
+U('ich mag','ich mag',['mir gefällt','ich schätze','ich liebe es, … zu'],'B1','Mir gefällt die festliche Stimmung.');
+U('ich möchte','ich möchte',['ich würde gern','ich habe vor, … zu','ich hätte Lust, … zu'],'B1','Ich habe vor, nächstes Jahr wieder zu feiern.');
+U('Familie','Familie',['Verwandte','Angehörige','Familienmitglieder'],'B1','Alle Verwandten kamen zusammen.');
+U('Spaß','Spaß',['Freude','Vergnügen'],'B1','Wir hatten viel Freude.');
+U('zusammen','zusammen',['gemeinsam'],'B1','Wir haben gemeinsam gefeiert.');
+U('das Essen','das Essen',['die Speisen','die Gerichte','das Festmahl'],'B1','Es gab viele traditionelle Gerichte.');
+U('fahr(?:e|en|t|st)|gefahren|fuhr(?:en)?','fahren',['reisen','verreisen','unterwegs sein'],'B1','Ich bin nach Indien gereist.');
+U('anfangen|fängt an|fing an|fingen an|angefangen','anfangen',['beginnen','starten'],'B1','Das Fest beginnt bei Sonnenuntergang.');
+U('koch(?:e|en|t|st|te|ten)|gekocht','kochen',['zubereiten','backen / braten (specific)'],'B1','Wir haben viele Gerichte zubereitet.');
+U('glücklich(?:e|er|es|en)?','glücklich',['zufrieden','begeistert','dankbar','überglücklich'],'B1','Ich war sehr dankbar.');
+U('müde','müde',['erschöpft','ausgepowert'],'B1','Nach dem Fest waren wir erschöpft.');
+U('traurig','traurig',['bedrückt','enttäuscht','betrübt'],'B1','Ich war ein bisschen bedrückt.');
+U('lustig(?:e|er|es|en)?','lustig',['amüsant','unterhaltsam','witzig'],'B1','Der Abend war sehr unterhaltsam.');
+U('interessant(?:e|er|es|en)?','interessant',['spannend','faszinierend','aufschlussreich'],'B1','Das war eine faszinierende Erfahrung.');
+U('jeden Tag','jeden Tag',['täglich'],'B1','Ich übe täglich Deutsch.');
+U('oft','oft',['häufig','regelmäßig','immer wieder'],'B1','Wir besuchen sie regelmäßig.');
+U('manchmal','manchmal',['gelegentlich','hin und wieder','ab und zu'],'B1','Hin und wieder kochen wir zusammen.');
+U('vielleicht','vielleicht',['möglicherweise','eventuell','unter Umständen'],'B1','Eventuell fahre ich nächstes Jahr wieder.');
+U('total','total',['völlig','absolut','vollkommen'],'B1','Ich war völlig begeistert.');
+U('sehr','sehr',['äußerst','besonders','ausgesprochen','überaus'],'B1','Das Fest war ausgesprochen schön.',2);
+U('wichtig(?:e|er|es|en)?','wichtig',['bedeutend','entscheidend','bedeutsam'],'B2','Das Fest ist von großer Bedeutung für uns.');
+U('Problem(?:e|en)?','Problem',['Schwierigkeit','Herausforderung','Hindernis'],'B2','Das war eine echte Herausforderung.');
+U('feier(?:e|n|t|st|te|ten)|gefeiert','feiern',['begehen (formal)','zelebrieren','ein Fest ausrichten'],'B2','Wir begehen das Lichterfest mit der ganzen Familie.');
+U('helf(?:e|en|t)|half|geholfen','helfen',['unterstützen','behilflich sein'],'B2','Ich habe meine Mutter bei den Vorbereitungen unterstützt.');
+U('bekomm(?:e|en|t|st)|bekam(?:en)?|bekommen','bekommen',['erhalten','geschenkt bekommen','überreicht bekommen'],'B2','Ich habe viele Geschenke erhalten.');
+U('es gibt','es gibt',['man findet','es werden … angeboten','… ist vorhanden'],'B2','Auf den Straßen werden Süßigkeiten angeboten.');
+U('Geschenk(?:e|en)?','Geschenk',['Mitbringsel','Präsent','Gabe'],'B2','Ich habe ein kleines Mitbringsel überreicht.');
+U('wirklich','wirklich',['tatsächlich','in der Tat','wahrlich'],'B2','Es war tatsächlich beeindruckend.');
+U('immer','immer',['stets','jederzeit','regelmäßig'],'B2','Wir feiern stets gemeinsam.');
+U('natürlich','natürlich',['selbstverständlich','gewiss'],'B2','Selbstverständlich waren alle eingeladen.');
+U('viele','viele',['zahlreiche','etliche','eine Vielzahl von'],'B2','Zahlreiche Lampen schmückten die Häuser.',2);
+U('schnell(?:e|er|es|en)?','schnell',['rasch','zügig'],'B2','Die Vorbereitungen gingen zügig voran.');
+
+/* ================= BUILT-IN GRAMMAR RULES (work offline) ================= */
+const SUBJ='ich|du|er|sie|es|wir|ihr|man';
+const FV='bin|bist|ist|sind|seid|war|waren|habe|hast|hat|haben|habt|hatte|hatten|kann|kannst|können|könnt|will|willst|wollen|muss|musst|müssen|soll|sollst|sollen|darf|darfst|dürfen|werde|wirst|wird|werden|gehe|fahre|besuche|mache|esse|trinke|treffe|feiere|sehe|kaufe|spiele|lerne|arbeite|komme|schlafe|koche|schenke|bleibe|wohne|lebe|geht|fährt|besucht|macht|isst|trinkt|trifft|feiert|sieht|kauft|spielt|lernt|arbeitet|kommt|schläft|kocht|schenkt|bleibt|wohnt|lebt';
+const AUXMAP={habe:'bin',hast:'bist',hat:'ist',haben:'sind',habt:'seid'};
+const SEINV='gegangen|gefahren|gekommen|geflogen|geblieben|gewesen|gelaufen|gereist|geschwommen|aufgestanden|angekommen|abgefahren|zurückgekommen|zurückgefahren|eingeschlafen|passiert';
+const TRANS=/^(gefahren|geflogen|gelaufen|geschwommen|abgefahren|zurückgefahren)$/i;
+function localRules(text){const out=[];
+  const add=(off,len,msg,reps,cat)=>out.push({off,len,msg,reps:reps||[],cat:cat||'GRAMMAR',rule:'LOCAL',src:'local'});
+  let m,re;
+  re=new RegExp(`(?<![\\p{L}])(weil|obwohl|dass|damit|während|nachdem|bevor|wenn|sobald|falls)\\s+(${SUBJ})\\s+(${FV})(?![\\p{L}])(?=\\s+(?!(?:und|oder|aber|sondern)(?![\\p{L}]))\\p{L})`,'giu');
+  while((m=re.exec(text)))add(m.index,m[0].length,`After “${m[1]}” the conjugated verb (“${m[3]}”) goes to the END of the clause. Correct pattern: “${m[1]} ich müde bin”, not “${m[1]} ich bin müde”.`,[],'WORDORDER');
+  re=new RegExp(`(?<![\\p{L}])(dann|danach|heute|gestern|morgen|später|zuerst|deshalb|deswegen|trotzdem|außerdem|manchmal|anschließend|abends|nachmittags|morgens|zunächst|schließlich)\\s+(${SUBJ})\\s+(${FV})(?![\\p{L}])`,'giu');
+  while((m=re.exec(text)))add(m.index,m[0].length,`The conjugated verb must be in position 2. After “${m[1]}” write the verb first, then the subject: “${m[1]} ${m[3]} ${m[2]}”.`,[`${m[1]} ${m[3]} ${m[2]}`],'WORDORDER');
+  re=new RegExp(`(?<![\\p{L}])(habe|hast|hat|haben|habt)((?:\\s+[\\p{L}]+){0,4}?)\\s+(${SEINV})(?![\\p{L}])`,'giu');
+  while((m=re.exec(text))){if(TRANS.test(m[3])&&/\b(den|das|die|einen|ein|eine|meinen|mein|meine)\b/i.test(m[2]))continue;
+    let r=AUXMAP[m[1].toLowerCase()];if(m[1][0]===m[1][0].toUpperCase())r=r[0].toUpperCase()+r.slice(1);
+    add(m.index,m[1].length,`Verbs of movement or change of state (gehen, fahren, kommen, bleiben, sein …) form the Perfekt with SEIN, not haben: “${r} … ${m[3]}”.`,[r],'GRAMMAR');}
+  re=new RegExp('(?<![\\p{L}])(?:habe|hast|hat|haben|habt|bin|bist|ist|sind|seid)\\s+(ge\\p{L}{3,}(?:t|en))\\s+(?=[A-ZÄÖÜ]\\p{L}+)','gud');
+  while((m=re.exec(text)))add(m.indices[1][0],m[1].length,`In the Perfekt the participle (“${m[1]}”) goes to the END of the sentence: “Wir haben Diwali gefeiert”.`,[],'WORDORDER');
+  const PREP=[
+   [/(?<![\p{L}])(?:freue|freuen|freut)\s+(?:mich|dich|sich|uns|euch)\s+(für)(?![\p{L}])/giud,['auf','über'],'sich freuen AUF (something in the future) or ÜBER (something now/past) – not “für”.'],
+   [/(?<![\p{L}])(?:warte|warten|wartet|wartest)\s+(für)(?![\p{L}])/giud,['auf'],'warten AUF + Akkusativ.'],
+   [/(?<![\p{L}])interessier\p{L}*\s+(?:mich|dich|sich|uns|euch)\s+(auf|über|an)(?![\p{L}])/giud,['für'],'sich interessieren FÜR + Akkusativ.'],
+   [/(?<![\p{L}])(viele)\s+Spaß(?![\p{L}])/giud,['viel'],'“Spaß” is uncountable: viel Spaß.'],
+   [/(?<![\p{L}])(viel)\s+(?:Leute|Menschen|Freunde|Geschenke|Süßigkeiten|Lichter|Verwandte|Lampen|Bilder|Fotos)(?![\p{L}])/giud,['viele'],'Plural nouns need “viele”.'],
+   [/(?<![\p{L}])(mag\s+gern)(?![\p{L}])/giud,['mag'],'“mögen” already expresses liking – say “Ich mag …” (or “Ich esse gern …”).'],
+   [/(?<![\p{L}])(wegen\s+dem)(?![\p{L}])/giud,['wegen des'],'Standard German: wegen + Genitiv (wegen des Regens). “wegen dem” is colloquial.']];
+  PREP.forEach(p=>{p[0].lastIndex=0;while((m=p[0].exec(text)))add(m.indices[1][0],m[1].length,p[2],p[1],'GRAMMAR');});
+  re=/(?<![\p{L}])([\p{L}]{2,})\s+\1(?![\p{L}])/giu;
+  while((m=re.exec(text)))add(m.index,m[0].length,`The word “${m[1]}” is repeated.`,[m[1]],'REPETITION');
+  return out;}
+
+/* ================= LANGUAGETOOL (free grammar & spelling check) ================= */
+const CATHINT={TYPOS:'Spelling',CASING:'Capitalisation – German nouns start with a capital letter',PUNCTUATION:'Punctuation – a comma is needed before dass / weil / obwohl / wenn clauses',GRAMMAR:'Grammar – check endings (case, gender, verb form)',WORDORDER:'Word order',STYLE:'Style',CONFUSED_WORDS:'Easily confused words',COMPOUNDING:'Compound words are written together',REDUNDANCY:'Redundancy',SEMANTICS:'Meaning',COLLOQUIALISMS:'Too informal',REPETITION:'Repeated word',MISC:'Language',PLAIN_ENGLISH:'Style'};
+async function ltCheck(text){
+  const p=new URLSearchParams({text,language:'de-DE',level:S.level==='B2'?'picky':'default'});
+  if(mode==='speak')p.set('disabledCategories','CASING,PUNCTUATION,TYPOGRAPHY');
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),15000);
+  let r;try{r=await fetch('https://api.languagetool.org/v2/check',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},body:p,signal:ac.signal});}finally{clearTimeout(t);}
+  if(r.status===429)throw new Error('Too many requests – wait a minute');
+  if(!r.ok)throw new Error('Service answered '+r.status);
+  const j=await r.json();
+  return j.matches.filter(m=>m.rule.category.id!=='TYPOGRAPHY').map(m=>({off:m.offset,len:m.length,msg:m.message,reps:m.replacements.slice(0,3).map(x=>x.value),cat:m.rule.category.id,rule:m.rule.id,src:'lt'}));}
+
+/* ================= ANALYSIS ================= */
+let cur={issues:[],text:''};
+const sentOf=(text,off)=>{let a=off;while(a>0&&!/[.!?\n]/.test(text[a-1]))a--;let b=off;while(b<text.length&&!/[.!?\n]/.test(text[b]))b++;return [a,Math.min(text.length,b+1)];};
+function ctxHtml(text,off,len,cls){const [a,b]=sentOf(text,off);return esc(text.slice(a,off)).trimStart()+`<mark class="${cls||''}">${esc(text.slice(off,off+len))}</mark>`+esc(text.slice(off+len,b));}
+function mergeIssues(lt,loc,text){
+  const toks=S.bank.map(b=>nz(b.w).split(/\s+/)).reduce((a,x)=>a.concat(x),[]);
+  let all=loc.slice();
+  lt.forEach(i=>{if(loc.some(l=>i.off<l.off+l.len&&i.off+i.len>l.off))return;
+    const bad=text.slice(i.off,i.off+i.len).toLowerCase();
+    if(i.cat==='TYPOS'&&(toks.includes(bad)||S.ignore.includes(bad)))return;all.push(i);});
+  all=all.filter(i=>!(i.cat==='TYPOS'&&S.ignore.includes(text.slice(i.off,i.off+i.len).toLowerCase())));
+  return all.sort((a,b)=>a.off-b.off);}
+function applyAll(text,issues){let out=text,last=Infinity;issues.slice().sort((a,b)=>b.off-a.off).forEach(i=>{if(!i.reps.length||i.off+i.len>last)return;out=out.slice(0,i.off)+i.reps[0]+out.slice(i.off+i.len);last=i.off;});return out;}
+
+function upgrades(text){
+  const allow=ALLOW[S.level],cands=[];
+  UP.forEach(u=>{if(!allow.includes(u.lvl))return;u.re.lastIndex=0;const ms=[];let m;while((m=u.re.exec(text))){ms.push({i:m.index,t:m[0]});if(!m[0].length)u.re.lastIndex++;}
+    if(ms.length>=u.min)ms.slice(0,2).forEach(x=>cands.push({u,i:x.i,t:x.t,alts:u.alts.slice(),bankAlt:[]}));});
+  S.bank.forEach(b=>(b.r||[]).forEach(r=>{if(!r)return;const re=new RegExp('(?<![\\p{L}])'+r.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![\\p{L}])','giu');let m;
+    while((m=re.exec(text)))cands.push({u:{from:r,lvl:'★',ex:''},i:m.index,t:m[0],alts:[b.w],bankAlt:[b.w],pri:1});}));
+  cands.forEach(c=>{S.bank.forEach(b=>{const w=nz(b.w);c.alts.forEach(a=>{if(nz(a.replace(/\s*\(.*?\)/g,''))===w&&!c.bankAlt.includes(a))c.bankAlt.push(a);});});});
+  cands.sort((a,b)=>(b.pri||0)-(a.pri||0)||b.t.length-a.t.length);
+  const taken=[],out=[];cands.forEach(c=>{if(taken.some(r=>c.i<r[1]&&c.i+c.t.length>r[0]))return;taken.push([c.i,c.i+c.t.length]);out.push(c);});
+  return out.sort((a,b)=>(b.bankAlt.length>0)-(a.bankAlt.length>0)||a.i-b.i).slice(0,14);}
+
+const CONN=['weil','obwohl','dass','damit','während','nachdem','bevor','wenn','sobald','deshalb','deswegen','trotzdem','außerdem','danach','anschließend','jedoch','allerdings','dennoch','zunächst','schließlich','einerseits','andererseits','sowie','sodass','indem','daher','zudem'];
+const STOP=new Set('der die das ein eine einen einem einer und oder aber ich du er sie es wir ihr mit von für auf in an zu nach bei aus über unter vor dem den des war waren habe haben hat ist sind bin nicht auch nur noch schon sehr wie als wenn dass weil dann mir mich mein meine meinen unser wurde wurden wird'.split(' '));
+function styleNotes(text){const notes=[];const sents=text.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(Boolean);const tk=tokens(text);
+  const freq={};tk.forEach(w=>{if(w.length>3&&!STOP.has(w))freq[w]=(freq[w]||0)+1;});
+  const rep=Object.keys(freq).filter(w=>freq[w]>=3).sort((a,b)=>freq[b]-freq[a]).slice(0,3);
+  if(rep.length)notes.push(`🔁 You repeat <b>${rep.map(w=>esc(w)+' ('+freq[w]+'×)').join(', ')}</b>. Use a synonym, a pronoun (er/sie/es, dort, dabei) or a word from your bank.`);
+  const starts={};sents.forEach(s=>{const w=(s.match(/[\p{L}]+/u)||[''])[0].toLowerCase();if(w)starts[w]=(starts[w]||0)+1;});
+  const bs=Object.keys(starts).sort((a,b)=>starts[b]-starts[a])[0];
+  if(bs&&starts[bs]>=3&&sents.length>=4)notes.push(`🔀 ${starts[bs]} sentences start with “${esc(bs)}”. Vary the start with time or place: “Am Abend …”, “Zuerst …”, “Danach …” (the verb stays in position 2!).`);
+  const avg=sents.length?Math.round(tk.length/sents.length):0;
+  if(sents.length>=3&&avg<8)notes.push(`✂️ Your sentences are short (about ${avg} words). Join two with <b>weil / obwohl / dass / während</b> to sound more ${S.level==='A2'?'B1':'B2'}.`);
+  const used=CONN.filter(c=>tk.includes(c));
+  if(sents.length>=4&&used.length<2)notes.push(`🔗 Few connectors used (${used.length}). Try: weil, obwohl, deshalb, außerdem, danach, trotzdem.`);
+  else if(used.length>=2)notes.push(`✅ Nice connectors: <b>${used.slice(0,6).join(', ')}</b>.`);
+  return {notes,words:tk.length,sents:sents.length,avg};}
+
+let lastSpeak={secs:0};
+async function check(){
+  const ta=$('#txt'),text=ta.value.trim();
+  if(tokens(text).length<4){toast('Write or say a few more words first.');return;}
+  const btn=$('#chk');btn.disabled=true;btn.textContent='Checking…';
+  let lt=[],err='';try{lt=await ltCheck(text);}catch(e){err=e.name==='AbortError'?'timeout':e.message||'offline';}
+  btn.disabled=false;btn.textContent='🔍 Check again';
+  const issues=mergeIssues(lt,localRules(text),text);cur={issues,text};
+  const ups=upgrades(text),st=styleNotes(text),toks=tokens(text);
+  const usedB=S.bank.filter(b=>usedWord(b,toks)),unusedB=S.bank.filter(b=>!usedWord(b,toks));
+  const corrected=applyAll(text,issues);
+  const wpm=mode==='speak'&&lastSpeak.secs>5?Math.round(st.words/(lastSpeak.secs/60)):0;
+  recordHist(text,corrected,issues,usedB.length,st.words,wpm);
+  let h='';
+  if(err)h+=`<div class="banner">⚠️ The online grammar service could not be reached (${esc(err)}). Showing only the built-in checks (word order, Perfekt with sein, prepositions…).${IN_VIEWER?' You are in an in-app file viewer, which blocks internet – open the file in Chrome for the full check.<div style="margin-top:6px">'+HOWTO+'</div>':''}</div>`;
+  h+=`<div class="card"><h2>Result</h2><div class="stats"><div class="stat"><b>${issues.length}</b>corrections</div><div class="stat"><b>${ups.length}</b>word ideas</div><div class="stat"><b>${usedB.length}/${S.bank.length}</b>bank words used</div><div class="stat"><b>${st.words}</b>words</div>${wpm?`<div class="stat"><b>${wpm}</b>words / min</div>`:''}</div>
+   ${st.words<GOAL[S.level]?`<p class="small muted">Goal for ${S.level}: about ${GOAL[S.level]} words${mode==='speak'?' (roughly '+Math.round(GOAL[S.level]/110*60)+' seconds of speech)':''}.</p>`:''}</div>`;
+  /* corrections */
+  h+=`<div class="card"><h2>❌ Corrections</h2>`;
+  if(!issues.length)h+=`<p>${err?'No problems found by the built-in checks.':'No mistakes found. Sehr gut! 🎉'}</p>`;
+  else{if(issues.some(i=>i.reps.length))h+=`<button class="btn" data-a="fixall">✓ Apply all suggested fixes</button>`;
+    issues.forEach((i,k)=>{const wrong=text.slice(i.off,i.off+i.len);
+      h+=`<div class="issue" id="is${k}"><div class="ctx">${ctxHtml(text,i.off,i.len)}</div>
+      ${i.reps.length?`<div class="fix">❌ <mark>${esc(wrong)}</mark> → ✅ ${i.reps.map((r,j)=>`<button class="sm ok" data-a="fix" data-k="${k}" data-j="${j}">${esc(r)||'(remove)'}</button>`).join(' ')}</div>`:`<div class="fix">❌ <mark>${esc(wrong)}</mark> <span class="muted">– rewrite this part yourself</span></div>`}
+      <div class="why"><b>${esc(CATHINT[i.cat]||i.cat)}.</b> ${esc(i.msg)}</div>
+      <div class="row" style="margin-top:6px"><button class="sm x" data-a="ign" data-k="${k}">Ignore</button>${i.cat==='TYPOS'?`<button class="sm x" data-a="ignw" data-k="${k}">Never flag this word</button>`:''}</div></div>`;});}
+  h+=`</div>`;
+  /* word suggestions */
+  h+=`<div class="card"><h2>💡 Better words for ${S.level}</h2><p class="small muted">${S.level==='A2'?'Simple words you can upgrade to B1.':S.level==='B1'?'Solid B1 words, plus a few B2 stretch words.':'B2 words and more precise alternatives.'} ⭐ = from your own word bank.</p>`;
+  if(!ups.length)h+=`<p class="muted">No obvious simple words found – good variety!</p>`;
+  ups.forEach(c=>{h+=`<div class="sug"><div class="ctx">${ctxHtml(text,c.i,c.t.length,'g')}</div>
+    <div>Instead of <b>${esc(c.t)}</b> you could use: ${c.alts.map(a=>{const b=c.bankAlt.includes(a);return `<span class="altw ${b?'bank':''}">${b?'⭐ ':''}${esc(a)} <button class="sm x" data-a="bsay" data-t="${esc(a.replace(/\s*\(.*?\)/g,''))}">🔊</button>${b?'':`<button class="sm x" data-a="baddsug" data-w="${esc(a.replace(/\s*\(.*?\)/g,''))}" data-f="${esc(c.t)}" title="Add to word bank">＋</button>`}</span>`;}).join('')}</div>
+    <div class="why"><b>${c.u.lvl==='★'?'Your word bank':c.u.lvl}</b>${c.u.ex?' · Example: <i>'+esc(c.u.ex)+'</i>':''}</div></div>`;});
+  h+=`</div>`;
+  /* word bank */
+  h+=`<div class="card"><h2>📚 Your word bank in this text</h2>`;
+  if(!S.bank.length)h+=`<p class="muted">Your word bank is empty – add words at the top so the coach can use them.</p>`;
+  else{h+=`<div class="chips">${usedB.map(b=>`<span class="chip used">✓ ${esc(b.w)}</span>`).join('')}${unusedB.map(b=>`<span class="chip">${esc(b.w)}${b.m?' – '+esc(b.m):''}</span>`).join('')}</div>`;
+    if(unusedB.length)h+=`<p class="small muted">Not used yet: try adding a sentence with ${unusedB.slice(0,3).map(b=>'<b>'+esc(b.w)+'</b>').join(', ')}, then check again.</p>`;}
+  h+=`</div>`;
+  /* style */
+  if(st.notes.length)h+=`<div class="card"><h2>🧭 Style & structure</h2>${st.notes.map(n=>`<p>${n}</p>`).join('')}</div>`;
+  /* corrected text */
+  if(corrected!==text)h+=`<div class="card"><h2>✅ Corrected version</h2><div class="corr">${esc(corrected)}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-a="say" data-t="${esc(corrected)}">🔊 Listen</button><button class="btn alt" data-a="usecorr">Use this text</button></div></div>`;
+  /* speaking practice */
+  if(mode==='speak'){const ss=corrected.split(/(?<=[.!?])\s+/).filter(s=>tokens(s).length>2);
+    h+=`<div class="card"><h2>🎤 Say the correct version</h2><p class="small muted">Listen, then repeat each sentence. The percentage shows how many words were recognised.</p>${ss.map((s,k)=>`<div class="pair"><div>${esc(s)}<div id="rp${k}" class="small"></div></div><button class="sm" data-a="say" data-t="${esc(s)}">🔊</button><button class="sm" data-a="say" data-t="${esc(s)}" data-r=".65">🐢</button>${SR?`<button class="sm ok" data-a="rep" data-k="${k}" data-t="${esc(s)}">🎤</button>`:''}</div>`).join('')}</div>`;}
+  $('#result').innerHTML=h;
+  if(!window.__noscroll)$('#result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setText(t){$('#txt').value=t;S.draft[mode]=t;save();updateChips();}
+ACT.fix=t=>{const i=cur.issues[+t.dataset.k],r=i.reps[+t.dataset.j];setText(cur.text.slice(0,i.off)+r+cur.text.slice(i.off+i.len));check();};
+ACT.fixall=()=>{setText(applyAll(cur.text,cur.issues));check();};
+ACT.ign=t=>{$('#is'+t.dataset.k).remove();};
+ACT.ignw=t=>{const i=cur.issues[+t.dataset.k];S.ignore.push(cur.text.slice(i.off,i.off+i.len).toLowerCase());save();$('#is'+t.dataset.k).remove();toast('Word will not be flagged again');};
+ACT.usecorr=()=>{setText(applyAll(cur.text,cur.issues));check();};
+ACT.say=t=>speak(t.dataset.t,t.dataset.r?+t.dataset.r:undefined);
+ACT.rep=t=>{const box=$('#rp'+t.dataset.k);box.innerHTML='🎤 Listening…';listenOnce(t.dataset.t,r=>{box.innerHTML=r?`<b style="color:var(${r.pct>=70?'--good':'--bad'})">${r.pct}%</b>${r.miss.length?' · missing: '+r.miss.map(w=>`<mark>${esc(w)}</mark>`).join(' '):' · perfect!'}`:'Could not hear you – check the microphone permission.';});};
+
+/* ================= HISTORY ================= */
+let sessionId=null,openH=null,hConfirm=false;
+function recordHist(text,corrected,issues,usedB,words,wpm){
+  const now=Date.now();if(!sessionId)sessionId=now;
+  let e=S.hist.find(x=>x.id===sessionId);
+  if(!e){e={id:sessionId,mode,first:issues.length,checks:0};S.hist.unshift(e);}
+  e.mode=mode;e.topic=($('#topic')||{}).value||e.topic||'';e.text=text;e.corrected=corrected;e.last=issues.length;e.words=words;e.bank=usedB;e.bankTotal=S.bank.length;e.wpm=wpm;e.level=S.level;e.t=now;e.checks++;
+  if(S.hist.length>200)S.hist.length=200;save();renderHist();}
+function renderHist(){
+  $('#hc').textContent='('+S.hist.length+' saved)';
+  const per=e=>e.words?e.first/e.words*100:0,H=S.hist;
+  let sum=H.length?`${H.length} session${H.length===1?'':'s'} · ${H.filter(e=>e.mode==='speak').length} speaking · ${H.filter(e=>e.mode==='write').length} writing`:'Every time you press Check, the session is saved here automatically.';
+  if(H.length>=6){const a=H.slice(0,5).reduce((s,e)=>s+per(e),0)/5,b=H.slice(5,10).reduce((s,e)=>s+per(e),0)/Math.max(1,H.slice(5,10).length);
+    sum+=`<br>Mistakes per 100 words (first check): last 5 sessions <b>${a.toFixed(1)}</b> vs. the 5 before <b>${b.toFixed(1)}</b> ${a<b?'📈 improving!':'– keep going'}`;}
+  $('#hsum').innerHTML=sum;
+  $('#hlist').innerHTML=H.map(e=>{const d=new Date(e.t),open=openH===e.id;
+    return `<div class="pair" style="flex-wrap:wrap"><div style="cursor:pointer;min-width:200px" data-a="hopen" data-id="${e.id}"><b>${e.mode==='speak'?'🎤':'✍️'} ${esc(e.topic||'(no topic)')}</b> <span class="muted small">${esc(d.toLocaleDateString())} ${esc(d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))} · ${esc(e.level||'')}</span><div class="small muted">${e.words} words · mistakes ${e.first}${e.last!==e.first?' → '+e.last:''} · bank words ${e.bank}/${e.bankTotal}${e.wpm?' · '+e.wpm+' wpm':''}</div></div>
+    <button class="sm" data-a="hload" data-id="${e.id}">Open again</button><button class="sm x" data-a="hdel" data-id="${e.id}">✕</button>
+    ${open?`<div style="flex-basis:100%"><p class="small muted" style="margin:6px 0 2px">What you wrote / said:</p><div class="corr" style="background:var(--brand-l)">${esc(e.text)}</div>${e.corrected&&e.corrected!==e.text?`<p class="small muted" style="margin:8px 0 2px">Corrected version:</p><div class="corr">${esc(e.corrected)}</div>`:''}</div>`:''}</div>`;}).join('');}
+ACT.hopen=t=>{const id=+t.dataset.id;openH=openH===id?null:id;renderHist();};
+ACT.hdel=t=>{S.hist=S.hist.filter(e=>e.id!==+t.dataset.id);if(sessionId===+t.dataset.id)sessionId=null;save();renderHist();};
+ACT.hload=t=>{const e=S.hist.find(x=>x.id===+t.dataset.id);if(!e)return;if(recOn)stopRec();
+  mode=e.mode;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===mode));
+  S.topic[mode]=e.topic||'';S.draft[mode]=e.text;save();renderWork();sessionId=e.id;$('#result').innerHTML='';
+  $('#histBox').open=false;$('#work').scrollIntoView({behavior:'smooth'});toast('Loaded – edit it and press Check again.');};
+ACT.hexp=()=>{const t=S.hist.map(e=>`[${new Date(e.t).toLocaleString()}] ${e.mode==='speak'?'Sprechen':'Schreiben'} – ${e.topic||''}\n${e.text}\n→ ${e.corrected||''}\n`).join('\n');try{navigator.clipboard.writeText(t);toast('History copied');}catch(e){toast('Copy failed');}};
+ACT.hclear=()=>{const b=$('#hclr');if(!hConfirm){hConfirm=true;b.textContent='Click again to delete all';setTimeout(()=>{hConfirm=false;b.textContent='Delete all';},3500);return;}
+  S.hist=[];sessionId=null;hConfirm=false;b.textContent='Delete all';save();renderHist();};
+
+/* ================= WORK AREA (speak / write) ================= */
+const TOPICS=['Mein Diwali-Fest','Mein letzter Urlaub','Mein Wochenende','Ein Fest in meinem Land','Mein Alltag','Meine Familie','Mein Heimatort','Mein Lieblingsessen','Mein Traumberuf','Ein Problem, das ich gelöst habe','Meine Pläne für das nächste Jahr','Warum lerne ich Deutsch?'];
+let focus=[];
+function pickFocus(){focus=S.bank.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,8);}
+function renderChips(){const box=$('#fc');if(!box)return;if(!focus.length||focus.some(i=>i>=S.bank.length))pickFocus();
+  box.innerHTML=S.bank.length?focus.map(i=>`<span class="chip" data-w="${i}">${esc(S.bank[i].w)}${S.bank[i].m?' · '+esc(S.bank[i].m):''}</span>`).join(''):'<span class="muted small">Add words to your word bank (top of the page) and they appear here as a challenge.</span>';updateChips();}
+function updateChips(){const ta=$('#txt');if(!ta)return;const toks=tokens(ta.value);document.querySelectorAll('#fc .chip[data-w]').forEach(c=>c.classList.toggle('used',usedWord(S.bank[+c.dataset.w],toks)));
+  const n=toks.length,wc=$('#wc');if(wc)wc.textContent=n+' words · goal '+GOAL[S.level];}
+function renderWork(){
+  const sp=mode==='speak';
+  $('#work').innerHTML=`<h2>${sp?'🎤 Speak about a topic':'✍️ Write about a topic'}</h2>
+  <div class="row"><input type="text" id="topic" style="flex:1;min-width:200px" placeholder="Topic, e.g. Mein Diwali-Fest" value="${esc(S.topic[mode]||'')}"><button class="btn alt" data-a="rtopic">🎲 Random</button></div>
+  <details style="margin:10px 0"><summary class="small">💬 Ideas for what to say</summary><ul class="small" style="margin:6px 0 0 18px"><li>Wann und wo war das? Mit wem?</li><li>Was habt ihr gemacht? Was gab es zu essen?</li><li>Wie war die Stimmung / das Wetter?</li><li>Was hat dir am besten gefallen? Was war schwierig?</li><li>Was möchtest du nächstes Mal anders machen?</li></ul><p class="small muted">Linking words: zuerst · danach · anschließend · außerdem · weil · obwohl · deshalb · schließlich</p></details>
+  <div class="small muted">Try to use your words:  <button class="sm x" data-a="refocus">🔀 other words</button></div><div class="chips" id="fc"></div>
+  ${sp?`<div class="row" style="margin:8px 0"><button class="btn" id="recbtn" data-a="rec">🎤 Start speaking</button><span id="rst" class="muted small"></span></div>
+   ${SR?'':'<div class="banner">Speech recognition is not available in this browser. Use Chrome or Edge for speaking – or type what you would say below.</div>'}
+   <p class="small muted">Tip: the recogniser may silently fix small mistakes. Edit the text below so it shows exactly what you said, then check it.</p>`:''}
+  <textarea id="txt" placeholder="${sp?'Your spoken words appear here (you can edit them)…':'Schreibe hier deinen Text … (ä ö ü ß)'}">${esc(S.draft[mode]||'')}</textarea>
+  <div class="row small muted" style="justify-content:space-between;margin-top:4px"><span id="wc"></span>${sp?'':`<span>${['ä','ö','ü','ß','Ä','Ö','Ü'].map(c=>`<button class="sm" data-a="ch" data-c="${c}">${c}</button>`).join(' ')}</span>`}</div>
+  <div class="row" style="margin-top:10px"><button class="btn" id="chk" data-a="check">🔍 Check my ${sp?'speaking':'text'}</button><button class="btn alt" data-a="clear">Clear</button></div>
+  <p class="small muted">Grammar &amp; spelling are checked with the free LanguageTool service (text is sent to its server). Word ideas and word-order rules run on your device.</p>`;
+  renderChips();}
+ACT.tab=t=>{if(recOn)stopRec();sessionId=null;mode=t.dataset.t;document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===mode));$('#result').innerHTML='';
+  const sw=mode==='speak'||mode==='write';$('#bankBox').style.display=sw?'':'none';$('#histBox').style.display=sw?'':'none';
+  if(mode==='dict')renderDict();else if(mode==='gram')renderGrammar();else renderWork();};
+ACT.rtopic=()=>{const t=TOPICS[Math.floor(Math.random()*TOPICS.length)];$('#topic').value=t;S.topic[mode]=t;save();};
+ACT.refocus=()=>{pickFocus();renderChips();};
+ACT.check=()=>check();
+ACT.clear=()=>{if(recOn)stopRec();sessionId=null;setText('');$('#result').innerHTML='';};
+ACT.ch=t=>{const ta=$('#txt'),s=ta.selectionStart;ta.value=ta.value.slice(0,s)+t.dataset.c+ta.value.slice(ta.selectionEnd);ta.focus();ta.setSelectionRange(s+1,s+1);setText(ta.value);};
+document.addEventListener('input',e=>{if(e.target.id==='txt'){S.draft[mode]=e.target.value;save();updateChips();}if(e.target.id==='topic'){S.topic[mode]=e.target.value;save();}});
+$('#lvl').value=S.level;$('#lvl').addEventListener('change',e=>{S.level=e.target.value;save();updateChips();if($('#result').innerHTML)toast('Level changed – press “Check” again');});
+
+/* ================= RECORDING ================= */
+let rec=null,recOn=false,recStart=0,recTimer=null,finalTxt='';
+function liveShow(interim){const ta=$('#txt');if(!ta)return;ta.value=finalTxt+(interim?(finalTxt?' ':'')+interim:'');ta.scrollTop=ta.scrollHeight;updateChips();}
+function makeRec(){rec=new SR();rec.lang='de-DE';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal){let s=r[0].transcript.trim();if(s){s=s[0].toUpperCase()+s.slice(1);finalTxt+=(finalTxt?' ':'')+s.replace(/[.!?]*$/,'')+'.';}}else interim+=r[0].transcript;}liveShow(interim);};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){recOn=false;toast('Microphone is blocked – allow it in the browser.');}};
+  rec.onend=()=>{if(recOn)setTimeout(()=>{try{makeRec();}catch(e){}},150);else endRec();};
+  rec.start();}
+ACT.rec=()=>{if(recOn){stopRec();return;}if(!SR){toast('Use Chrome or Edge for speech recognition.');return;}
+  finalTxt=$('#txt').value.trim();if(finalTxt&&!/[.!?]$/.test(finalTxt))finalTxt+='.';recOn=true;recStart=Date.now();
+  try{makeRec();}catch(e){recOn=false;toast('Could not start the microphone.');return;}
+  $('#recbtn').textContent='⏹ Stop';$('#recbtn').classList.add('red');
+  recTimer=setInterval(()=>{const s=Math.round((Date.now()-recStart)/1000);const x=$('#rst');if(x)x.innerHTML='<span class="rec"></span> <span class="timer">'+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+'</span>';},500);};
+function stopRec(){recOn=false;try{rec&&rec.stop();}catch(e){}endRec();}
+function endRec(){clearInterval(recTimer);recTimer=null;lastSpeak.secs=Math.round((Date.now()-recStart)/1000);
+  const b=$('#recbtn');if(b){b.textContent='🎤 Start speaking';b.classList.remove('red');}const x=$('#rst');if(x)x.textContent=lastSpeak.secs?'Recorded '+lastSpeak.secs+' s – edit the text if needed, then check.':'';
+  const ta=$('#txt');if(ta){ta.value=finalTxt;S.draft[mode]=finalTxt;save();updateChips();}}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&ACT[t.dataset.a])ACT[t.dataset.a](t,e);});
+/* ================= GRAMMAR LIBRARY ================= */
+const GT=[
+{k:'artikel',t:'Artikel & Genus (der, die, das)',en:'Articles and gender',lv:'A1–B1',al:['artikel','article','articles','genus','gender','der die das','geschlecht','nomen'],
+what:'Every German noun has a grammatical gender: masculine (der), feminine (die) or neuter (das). In the plural the article is always die. Gender is often not logical, but word endings give strong clues.',
+form:['Masculine (der): nouns ending in -ling, -ismus, -or, -ig, many in -er (people, tools); days, months, seasons and weather: der Montag, der Mai, der Winter, der Regen.','Feminine (die): -ung, -heit, -keit, -schaft, -ion, -tät, -ik, -ur, -ei, -enz and most nouns ending in -e: die Zeitung, die Freiheit, die Lampe.','Neuter (das): -chen and -lein (small things), -um, -ment, -ma, and verbs used as nouns: das Mädchen, das Zentrum, das Essen.','Compound nouns take the gender of the LAST word: das Haus + die Tür = die Haustür.','Plural: always die (die Häuser, die Frauen).'],
+when:['Every time you use a noun – the article also changes with the case (der → den → dem → des).','Choosing the correct adjective ending depends on knowing the gender.','In writing, wrong articles are one of the most common mistakes examiners mark.'],
+ex:[['Die Zeitung liegt auf dem Tisch.','The newspaper is lying on the table. (-ung → die)'],['Der Lehrer erklärt die Übung.','The teacher explains the exercise.'],['Das Mädchen spielt im Garten.','The girl is playing in the garden. (-chen → das)'],['Die Freiheit ist wichtig.','Freedom is important. (-heit → die)'],['Der Frühling beginnt im März.','Spring begins in March. (seasons → der)'],['Die Haustür ist offen.','The front door is open. (last word: die Tür)']],
+mist:[['Die Mädchen ist nett.','Das Mädchen ist nett.','-chen is always neuter, even for a girl.'],['der Zeitung (Nominativ)','die Zeitung','-ung is always feminine.'],['das Haustür','die Haustür','The last part of a compound decides the gender.']],
+prac:[['___ Wohnung','die (-ung)'],['___ Brötchen','das (-chen)'],['___ Optimismus','der (-ismus)']]},
+
+{k:'kasus',t:'Die vier Fälle (Kasus)',en:'The four cases',lv:'A1–B1',al:['kasus','case','cases','fall','fälle','nominativ','akkusativ','dativ','genitiv','accusative','dative','genitive','nominative'],
+what:'German has four cases. The case shows the job of a noun in the sentence, and it changes the article (and sometimes the noun).',
+form:['Nominativ – subject (Wer? Was?): der / die / das / die – ein / eine / ein.','Akkusativ – direct object (Wen? Was?): den / die / das / die – einen / eine / ein. Only the masculine changes!','Dativ – indirect object (Wem?): dem / der / dem / den (+n) – einem / einer / einem.','Genitiv – possession (Wessen?): des (+s/es) / der / des (+s/es) / der – eines / einer / eines.'],
+when:['Nominativ: the person or thing doing the action, and after sein, werden, bleiben: Das ist der Arzt.','Akkusativ: after most verbs (haben, sehen, kaufen, brauchen) and after durch, für, gegen, ohne, um.','Dativ: the receiver (geben, schenken, zeigen), after helfen, danken, gefallen, gehören, and after aus, bei, mit, nach, seit, von, zu.','Genitiv: possession in written German (das Auto des Vaters) and after wegen, trotz, während, statt.'],
+ex:[['Der Mann kauft einen Computer.','The man buys a computer. (Nom + Akk)'],['Ich gebe dem Kind einen Apfel.','I give the child an apple. (Dat + Akk)'],['Das Fahrrad gehört meiner Schwester.','The bike belongs to my sister. (gehören + Dat)'],['Das ist das Haus meines Onkels.','That is my uncle\'s house. (Genitiv)'],['Wegen des Regens bleiben wir zu Hause.','Because of the rain we stay at home.'],['Wir helfen den Kindern.','We help the children. (Dativ plural + n)']],
+mist:[['Ich habe ein Bruder.','Ich habe einen Bruder.','haben takes the Akkusativ: masculine ein → einen.'],['Ich helfe dich.','Ich helfe dir.','helfen always takes the Dativ.'],['mit die Freunde','mit den Freunden','mit + Dativ; the Dativ plural adds -n.']],
+prac:[['Ich sehe ___ Hund. (der Hund)','den'],['Sie schenkt ___ Mutter Blumen. (die Mutter)','der'],['Das Auto ___ Lehrers ist neu. (der Lehrer)','des']]},
+
+{k:'adjektiv',t:'Adjektivdeklination',en:'Adjective endings',lv:'A2–B2',al:['adjektivdeklination','adjektiv','adjective','adjectives','adjective endings','adjektivendungen','endungen','adjektiv endungen'],
+what:'Adjectives before a noun take an ending. The ending depends on the article in front (definite, indefinite or none), the gender and the case.',
+form:['After der / die / das (definite): -e in the Nominativ singular and in the Akkusativ singular feminine/neuter; everywhere else -en: der neue Job, den neuen Job, mit dem neuen Job.','After ein / kein / mein (indefinite): the adjective shows the gender where the article cannot: ein neuer Job, ein neues Auto, eine neue Stelle. Dativ, Genitiv and plural: -en.','No article: the adjective takes the ending of der/die/das: kalter Kaffee, frische Milch, kaltes Wasser, mit kaltem Wasser.','After sein / werden / bleiben the adjective has NO ending: Der Job ist neu.'],
+when:['Describing people, places and things: ein freundlicher Kollege, eine große Wohnung.','Writing emails, reviews and stories – B1/B2 exams expect correct endings.','Shopping and food: frisches Brot, mit heißem Wasser.'],
+ex:[['Ich habe einen neuen Job.','I have a new job.'],['Das ist ein schönes Fest.','That is a beautiful festival.'],['Wir wohnen in einer kleinen Wohnung.','We live in a small flat.'],['Der alte Mann sitzt auf der Bank.','The old man is sitting on the bench.'],['Ich trinke gern heißen Tee.','I like drinking hot tea.'],['Mit freundlichen Grüßen','Kind regards (no article, Dativ plural)']],
+mist:[['ein neue Auto','ein neues Auto','After ein (neuter) the adjective shows the gender: -es.'],['mit dem neue Kollegen','mit dem neuen Kollegen','In the Dativ the ending is always -en.'],['Das Auto ist neues.','Das Auto ist neu.','No ending after sein.']],
+prac:[['Ich suche eine günstig___ Wohnung.','günstige'],['Er fährt einen schnell___ Wagen.','schnellen'],['Ich trinke kalt___ Wasser.','kaltes']]},
+
+{k:'praep',t:'Präpositionen mit Akkusativ, Dativ und Genitiv',en:'Prepositions and their cases',lv:'A1–B1',al:['präpositionen','praepositionen','prepositions','preposition','präposition','mit dativ','mit akkusativ','für ohne','aus bei mit','wegen trotz'],
+what:'Every preposition requires a fixed case. The easiest way is to learn them in groups.',
+form:['Always Akkusativ: durch, für, gegen, ohne, um (and bis, entlang).','Always Dativ: aus, außer, bei, gegenüber, mit, nach, seit, von, zu.','Genitiv (formal, written): wegen, trotz, während, statt, innerhalb, außerhalb.','Short forms: zu dem = zum, zu der = zur, bei dem = beim, von dem = vom, in dem = im, an dem = am, in das = ins.'],
+when:['für / ohne: purpose and absence – ein Geschenk für dich, Kaffee ohne Zucker.','mit / bei / zu / nach / aus / von: transport, places and origin – mit dem Bus, zum Arzt, nach Hause, aus Indien.','seit: something started in the past and still continues – seit zwei Jahren.','wegen / trotz / während: reasons and contrasts in formal writing.'],
+ex:[['Ich fahre mit dem Zug nach Berlin.','I\'m going to Berlin by train.'],['Das Geschenk ist für meinen Bruder.','The gift is for my brother.'],['Seit drei Monaten lerne ich Deutsch.','I have been learning German for three months.'],['Nach dem Essen gehen wir zum Tempel.','After the meal we go to the temple.'],['Trotz des Regens haben wir gefeiert.','Despite the rain we celebrated.'],['Ich komme aus Pune.','I come from Pune.']],
+mist:[['mit meinen Bruder','mit meinem Bruder','mit is always Dativ.'],['für mir','für mich','für is always Akkusativ.'],['Ich lerne Deutsch für zwei Jahre.','Ich lerne seit zwei Jahren Deutsch.','For something still continuing use seit + Dativ.']],
+prac:[['Ich gehe ___ Arzt. (zu + der Arzt)','zum'],['Wir laufen durch ___ Park.','den'],['___ des Wetters bleiben wir hier. (because of)','Wegen']]},
+
+{k:'wechsel',t:'Wechselpräpositionen (Wo? / Wohin?)',en:'Two-way prepositions',lv:'A2–B1',al:['wechselpräpositionen','wechselpraepositionen','two-way','two way prepositions','wo wohin','legen liegen','stellen stehen','an auf in'],
+what:'Nine prepositions take either the Akkusativ or the Dativ: an, auf, hinter, in, neben, über, unter, vor, zwischen. The question decides the case.',
+form:['Wohin? (movement to a new place) → Akkusativ: Ich lege das Buch auf den Tisch.','Wo? (location, no change of place) → Dativ: Das Buch liegt auf dem Tisch.','Verb pairs: legen (Akk) / liegen (Dat), stellen / stehen, setzen / sitzen, hängen (put) / hängen (be hanging).','Time expressions with an, in, vor take the Dativ: am Montag, im Mai, vor zwei Tagen.'],
+when:['Describing a room or a city: Die Lampe hängt über dem Tisch.','Giving directions or instructions: Stell die Tasche neben die Tür.','Talking about time: vor einer Woche, im Oktober.'],
+ex:[['Ich hänge das Bild an die Wand.','I hang the picture on the wall. (Wohin?)'],['Das Bild hängt an der Wand.','The picture is hanging on the wall. (Wo?)'],['Wir gehen in die Stadt.','We are going into town.'],['Wir sind in der Stadt.','We are in town.'],['Die Lampen stehen vor dem Haus.','The lamps are in front of the house.'],['Vor einer Woche war Diwali.','Diwali was a week ago.']],
+mist:[['Ich gehe in der Schule.','Ich gehe in die Schule.','Movement (Wohin?) → Akkusativ.'],['Das Glas steht auf den Tisch.','Das Glas steht auf dem Tisch.','Location (Wo?) → Dativ.'],['Ich lege das Handy auf dem Tisch.','Ich lege das Handy auf den Tisch.','legen is movement → Akkusativ.']],
+prac:[['Die Katze schläft unter ___ Bett.','dem'],['Stell die Blumen auf ___ Tisch.','den'],['Wir fahren in ___ Berge.','die']]},
+
+{k:'perfekt',t:'Perfekt',en:'Present perfect (spoken past)',lv:'A1–B1',al:['perfekt','present perfect','past tense','vergangenheit','haben oder sein','haben sein','partizip','partizip ii','participle','spoken past'],
+what:'The Perfekt is the normal past tense in spoken German and in informal writing. It is formed with haben or sein plus the Partizip II at the end of the sentence.',
+form:['haben / sein (conjugated, position 2) … Partizip II (end): Ich habe gegessen.','Regular verbs: ge- + stem + -t: machen → gemacht, kaufen → gekauft.','Irregular verbs: ge- + stem (often changed) + -en: gehen → gegangen, essen → gegessen.','Separable verbs: ge in the middle: einkaufen → eingekauft. No ge- with be-, ver-, er-, ent-, zer- and -ieren: besucht, verstanden, studiert.','SEIN with movement from A to B (gehen, fahren, fliegen, kommen), change of state (aufstehen, einschlafen, sterben) and sein, bleiben, passieren. Everything else: haben.'],
+when:['Talking about past events in conversation: Was hast du am Wochenende gemacht?','The speaking exam: telling a story about a holiday or a festival.','Informal emails and messages to friends.'],
+ex:[['Am Wochenende habe ich meine Eltern besucht.','At the weekend I visited my parents.'],['Wir sind nach Mumbai gefahren.','We drove to Mumbai.'],['Ich bin um sechs Uhr aufgestanden.','I got up at six o\'clock.'],['Hast du schon gegessen?','Have you eaten yet?'],['Wir haben das Haus dekoriert.','We decorated the house.'],['Was ist passiert?','What happened?']],
+mist:[['Ich habe nach Hause gegangen.','Ich bin nach Hause gegangen.','gehen is movement → sein.'],['Ich habe gegessen Reis.','Ich habe Reis gegessen.','The participle goes to the end.'],['Ich habe das Museum gebesucht.','Ich habe das Museum besucht.','No ge- with the prefix be-.']],
+prac:[['Wir ___ ins Kino gegangen.','sind'],['Ich habe die Wohnung ___ . (aufräumen)','aufgeräumt'],['Er hat Medizin ___ . (studieren)','studiert']]},
+
+{k:'praeteritum',t:'Präteritum',en:'Simple past (written past)',lv:'A2–B1',al:['präteritum','praeteritum','prateritum','simple past','imperfekt','imperfect','written past','war hatte'],
+what:'The Präteritum (simple past) is used mainly in written texts: stories, reports and news. In speech it is used for sein, haben, the modal verbs and es gab.',
+form:['Regular verbs: stem + -te: ich machte, du machtest, er machte, wir machten, ihr machtet, sie machten.','Irregular verbs: changed stem, no ending for ich/er: gehen → ging, kommen → kam, sehen → sah, finden → fand.','sein: war, warst, war, waren, wart, waren – haben: hatte, hattest, hatte, hatten …','Modal verbs: konnte, musste, wollte, durfte, sollte, mochte (no umlaut).'],
+when:['Written stories and reports: Gestern ereignete sich ein Unfall.','In speech: war, hatte, es gab and modal verbs sound more natural than the Perfekt: Ich war krank. Ich musste arbeiten.','B1/B2 writing tasks that describe a past event formally.'],
+ex:[['Gestern war ich sehr müde.','Yesterday I was very tired.'],['Wir hatten keine Zeit.','We had no time.'],['Ich musste lange warten.','I had to wait a long time.'],['Es gab viele Süßigkeiten.','There were lots of sweets.'],['Er kam spät nach Hause und ging sofort ins Bett.','He came home late and went straight to bed.'],['Als Kind wohnte ich in Nagpur.','As a child I lived in Nagpur.']],
+mist:[['Ich habe krank gewesen.','Ich war krank.','Use the Präteritum of sein.'],['Ich könnte gestern nicht kommen.','Ich konnte gestern nicht kommen.','Past = konnte. könnte (with umlaut) means "could/would" (Konjunktiv II).'],['Er gehte nach Hause.','Er ging nach Hause.','gehen is irregular: ging.']],
+prac:[['Wir ___ (sein) im Urlaub in Goa.','waren'],['Ich ___ (wollen) dich anrufen.','wollte'],['Sie ___ (sehen) das Feuerwerk.','sah']]},
+
+{k:'plusquam',t:'Plusquamperfekt',en:'Past perfect',lv:'B1',al:['plusquamperfekt','past perfect','pluperfect','hatte gemacht','vorvergangenheit','nachdem'],
+what:'The "past of the past": an action that happened before another action in the past. It is formed with hatte / war plus the Partizip II.',
+form:['hatte / war (Präteritum) … Partizip II: Ich hatte gegessen. Er war gegangen.','The choice between haben and sein is the same as in the Perfekt.','Very often with nachdem: Nachdem ich gegessen hatte, ging ich spazieren.'],
+when:['Telling a story in the right order: what had already happened before.','After nachdem when the main clause is in the past.','Explaining reasons in the past: Ich war müde, weil ich schlecht geschlafen hatte.'],
+ex:[['Nachdem wir das Haus geputzt hatten, kamen die Gäste.','After we had cleaned the house, the guests arrived.'],['Als ich ankam, war der Zug schon abgefahren.','When I arrived, the train had already left.'],['Ich hatte den Film schon gesehen.','I had already seen the film.'],['Sie war müde, weil sie lange gearbeitet hatte.','She was tired because she had worked for a long time.'],['Er hatte vergessen, die Tür abzuschließen.','He had forgotten to lock the door.']],
+mist:[['Nachdem ich esse, ging ich spazieren.','Nachdem ich gegessen hatte, ging ich spazieren.','Past story + nachdem → Plusquamperfekt in the nachdem clause.'],['Ich hatte nach Hause gegangen.','Ich war nach Hause gegangen.','Movement → war.']],
+prac:[['Nachdem er gefrühstückt ___, fuhr er los.','hatte'],['Als wir kamen, ___ das Fest schon begonnen.','hatte'],['Ich ___ schon eingeschlafen, als du anriefst.','war']]},
+
+{k:'futur',t:'Futur I und Futur II',en:'Future tenses',lv:'A2–B2',al:['futur','future','future tense','werden','zukunft','will','futur 1','futur 2','futur i','futur ii'],
+what:'Futur I = werden + infinitive. Germans often use the present tense for the future; the Futur I is used for plans, promises, predictions and assumptions. Futur II expresses an assumption about something already finished.',
+form:['Futur I: werden (position 2) … Infinitiv (end): Ich werde morgen kommen.','werden: ich werde, du wirst, er wird, wir werden, ihr werdet, sie werden.','Present tense + time word also means future: Morgen fahre ich nach Delhi.','Futur II: werden … Partizip II + haben/sein: Er wird den Zug verpasst haben.'],
+when:['Plans and intentions: Nächstes Jahr werde ich in Deutschland arbeiten.','Promises: Ich werde dir helfen.','Predictions and assumptions: Es wird bald regnen. Er wird wohl krank sein.'],
+ex:[['Ich werde die Prüfung bestehen.','I will pass the exam.'],['Morgen besuche ich meine Oma.','Tomorrow I\'m visiting my grandma.'],['Es wird heute Abend regnen.','It will rain this evening.'],['Sie wird wohl im Büro sein.','She is probably in the office.'],['Bis Juni werde ich das Buch gelesen haben.','By June I will have read the book.']],
+mist:[['Ich werde morgen kommen nach Berlin.','Ich werde morgen nach Berlin kommen.','The infinitive goes to the end.'],['Du werdest kommen.','Du wirst kommen.','werden is irregular: du wirst, er wird.']],
+prac:[['Wir ___ nächstes Jahr heiraten.','werden'],['___ du mir helfen?','Wirst'],['Er wird die Arbeit morgen ___ . (beenden)','beenden']]},
+
+{k:'modal',t:'Modalverben',en:'Modal verbs',lv:'A1–B1',al:['modalverben','modal','modal verbs','können','müssen','dürfen','sollen','wollen','möchten','mögen','koennen','muessen','duerfen','can must'],
+what:'Modal verbs (können, müssen, dürfen, sollen, wollen, mögen/möchten) change the meaning of another verb. The modal verb is conjugated in position 2; the other verb goes to the end as an infinitive.',
+form:['können = can / be able to; müssen = must / have to; dürfen = may / be allowed to; sollen = should / be supposed to; wollen = want; möchten = would like.','ich and er/sie/es have NO ending: ich kann, er muss, sie will, ich darf.','nicht müssen = don\'t have to; nicht dürfen = must not!','Präteritum: konnte, musste, durfte, sollte, wollte, mochte.'],
+when:['Asking for permission: Darf ich das Fenster öffnen?','Polite wishes: Ich möchte einen Termin vereinbaren.','Rules and obligations: Wir müssen pünktlich sein. Hier darf man nicht rauchen.','Advice: Du solltest mehr schlafen.'],
+ex:[['Ich kann gut kochen.','I can cook well.'],['Wir müssen morgen früh aufstehen.','We have to get up early tomorrow.'],['Hier darf man nicht parken.','You are not allowed to park here.'],['Ich möchte einen Kaffee, bitte.','I would like a coffee, please.'],['Du sollst deine Mutter anrufen.','You are supposed to call your mother.'],['Er will in Deutschland studieren.','He wants to study in Germany.']],
+mist:[['Ich kann sprechen gut Deutsch.','Ich kann gut Deutsch sprechen.','The infinitive goes to the end.'],['Er muss zu arbeiten.','Er muss arbeiten.','No zu after modal verbs.'],['Du musst hier nicht rauchen. (meaning: forbidden)','Du darfst hier nicht rauchen.','nicht müssen = not necessary; forbidden = nicht dürfen.']],
+prac:[['___ ich hier sitzen? (permission)','Darf'],['Er ___ (können) sehr gut tanzen.','kann'],['Du ___ morgen nicht kommen – es ist frei. (not necessary)','musst']]},
+
+{k:'trennbar',t:'Trennbare und untrennbare Verben',en:'Separable verbs',lv:'A1–B1',al:['trennbare verben','trennbar','separable','separable verbs','präfix','prefix','anrufen','aufstehen','untrennbar','inseparable'],
+what:'Many verbs have a prefix that separates in main clauses and moves to the end: anrufen → Ich rufe dich an.',
+form:['Separable (stressed) prefixes: ab, an, auf, aus, ein, mit, nach, vor, zu, zurück, weg, fern, los, statt.','Main clause: verb in position 2, prefix at the end: Ich stehe um 7 Uhr auf.','Subordinate clause: together at the end: …, weil ich um 7 Uhr aufstehe.','Perfekt: prefix + ge + stem: aufgestanden, eingekauft. zu-infinitive: aufzustehen.','Inseparable prefixes (never split, no ge-): be-, emp-, ent-, er-, ge-, miss-, ver-, zer-.'],
+when:['Daily routine: aufstehen, einkaufen, fernsehen, anfangen.','Phone calls and appointments: anrufen, absagen, verschieben (inseparable!).','Travel: abfahren, ankommen, umsteigen, einsteigen.'],
+ex:[['Der Zug fährt um 8 Uhr ab.','The train leaves at 8 o\'clock.'],['Ich rufe dich morgen an.','I\'ll call you tomorrow.'],['Wir haben gestern eingekauft.','We went shopping yesterday.'],['Kannst du das Licht ausmachen?','Can you turn off the light?'],['Ich weiß nicht, wann das Fest anfängt.','I don\'t know when the festival starts.']],
+mist:[['Ich anrufe dich.','Ich rufe dich an.','Separate the prefix in main clauses.'],['Ich habe eingekaufen.','Ich habe eingekauft.','kaufen is regular: -t.'],['Ich suche meine Oma be.','Ich besuche meine Oma.','be- is inseparable.']],
+prac:[['Wann ___ der Film ___? (anfangen)','fängt … an'],['Ich bin um 6 Uhr ___ . (aufstehen)','aufgestanden'],['Er hat vergessen, mich ___ . (anrufen)','anzurufen']]},
+
+{k:'reflexiv',t:'Reflexive Verben',en:'Reflexive verbs',lv:'A2–B1',al:['reflexive verben','reflexiv','reflexive','reflexive verbs','sich','reflexivpronomen','mich dich sich','sich freuen'],
+what:'Reflexive verbs need a reflexive pronoun (mich, dich, sich …) that refers back to the subject.',
+form:['Akkusativ pronouns: mich, dich, sich, uns, euch, sich.','Dativ pronouns (when the sentence has another object): mir, dir, sich, uns, euch, sich: Ich wasche mir die Hände.','Common verbs: sich freuen, sich treffen, sich erholen, sich beeilen, sich fühlen, sich interessieren für, sich erinnern an, sich vorstellen.','Perfekt always with haben: Ich habe mich gefreut.'],
+when:['Feelings: Ich freue mich auf den Urlaub. Ich ärgere mich.','Daily routine: sich waschen, sich anziehen, sich duschen.','Introducing yourself: Darf ich mich vorstellen?'],
+ex:[['Ich freue mich auf Diwali.','I\'m looking forward to Diwali.'],['Wir treffen uns um acht.','We\'re meeting at eight.'],['Er hat sich gut erholt.','He has recovered well.'],['Ich putze mir die Zähne.','I brush my teeth.'],['Erinnerst du dich an mich?','Do you remember me?'],['Beeil dich!','Hurry up!']],
+mist:[['Ich freue auf das Wochenende.','Ich freue mich auf das Wochenende.','freuen needs the reflexive pronoun.'],['Ich wasche mich die Hände.','Ich wasche mir die Hände.','With another object the pronoun is Dativ.'],['Ich bin mich erholt.','Ich habe mich erholt.','Reflexive verbs use haben.']],
+prac:[['Wir interessieren ___ für Kunst.','uns'],['Ich ziehe ___ die Jacke an.','mir'],['Hast du ___ schon angemeldet?','dich']]},
+
+{k:'verbprap',t:'Verben mit Präpositionen',en:'Verbs with prepositions',lv:'B1–B2',al:['verben mit präpositionen','verben mit praepositionen','verbs with prepositions','prepositional verbs','warten auf','worauf darauf','da-wörter','wo-wörter','dawort','wowort'],
+what:'Many verbs are used with a fixed preposition and case. Learn them together. Questions and references use wo(r)- and da(r)- words.',
+form:['+ Akkusativ: warten auf, sich freuen auf (future) / über (present or past), denken an, sich erinnern an, sich interessieren für, sich kümmern um, sprechen über.','+ Dativ: teilnehmen an, sprechen mit (a person), Angst haben vor, träumen von, abhängen von, sich bedanken bei (person) für (thing).','Questions about things: Worauf wartest du? Wofür interessierst du dich? About people: Auf wen wartest du?','Referring back to a thing: Ich warte darauf. Ich denke daran. Ich freue mich darüber.'],
+when:['Formal emails: Ich bedanke mich für Ihre Hilfe. Ich interessiere mich für die Stelle.','Talking about feelings and plans: Ich freue mich auf …, Ich habe Angst vor …','Discussions: Es hängt davon ab, ob …'],
+ex:[['Ich warte auf den Bus.','I\'m waiting for the bus.'],['Ich interessiere mich für die Stelle im Hotel.','I\'m interested in the position at the hotel.'],['Wir haben an einem Kurs teilgenommen.','We took part in a course.'],['Ich denke oft an meine Familie.','I often think of my family.'],['Worüber habt ihr gesprochen?','What did you talk about?'],['Ich freue mich darauf.','I\'m looking forward to it.']],
+mist:[['Ich warte für dich.','Ich warte auf dich.','warten auf + Akkusativ.'],['Ich freue mich für den Urlaub.','Ich freue mich auf den Urlaub.','Future → auf. "für" only means being happy for someone.'],['Über was sprichst du?','Worüber sprichst du?','Use wo(r)- + preposition for things.']],
+prac:[['Ich träume ___ einer Reise nach Deutschland.','von'],['___ wartest du? (a thing)','Worauf'],['Er kümmert sich ___ seine Eltern.','um']]},
+
+{k:'wortstellung',t:'Wortstellung im Hauptsatz',en:'Word order (verb in position 2)',lv:'A1–B1',al:['wortstellung','word order','satzbau','verb position','position 2','verb second','v2','tekamolo','satzstellung','sentence structure'],
+what:'In a German main clause the conjugated verb is ALWAYS in position 2. Other parts of the sentence can move to the front for emphasis.',
+form:['Position 1 (one element) – Position 2 (conjugated verb) – middle – end (infinitive, participle, separable prefix).','Ich fahre morgen nach Berlin. / Morgen fahre ich nach Berlin. / Nach Berlin fahre ich morgen.','Order in the middle: Te-Ka-Mo-Lo – time, cause, manner, place: Ich fahre morgen wegen der Arbeit mit dem Zug nach Berlin.','Two nouns: Dativ before Akkusativ (Ich gebe meinem Bruder das Buch). Pronouns: Akkusativ first (Ich gebe es ihm).','Yes/no questions start with the verb: Kommst du mit? W-questions: W-word + verb: Wann kommst du?'],
+when:['In every sentence! Starting with time or place makes your speech sound natural: Am Abend haben wir …','Storytelling: vary the start of your sentences (Zuerst …, Danach …, Am Ende …).','Writing tasks: word order is checked in every sentence.'],
+ex:[['Am Samstag haben wir Diwali gefeiert.','On Saturday we celebrated Diwali.'],['Danach sind wir zu meinen Großeltern gefahren.','After that we drove to my grandparents\'.'],['Ich bringe dir morgen das Buch mit.','I\'ll bring you the book tomorrow.'],['Leider kann ich heute nicht kommen.','Unfortunately I can\'t come today.'],['Wann beginnt der Kurs?','When does the course start?']],
+mist:[['Gestern ich habe gearbeitet.','Gestern habe ich gearbeitet.','The verb must be in position 2.'],['Dann wir sind gegangen.','Dann sind wir gegangen.','dann counts as position 1.'],['Ich fahre nach Berlin morgen.','Ich fahre morgen nach Berlin.','Time before place (TeKaMoLo).']],
+prac:[['heute / ich / arbeiten / nicht','Heute arbeite ich nicht.'],['zum Glück / wir / den Zug / erreichen (Perfekt)','Zum Glück haben wir den Zug erreicht.'],['er / mit dem Bus / um 8 Uhr / zur Arbeit / fahren','Er fährt um 8 Uhr mit dem Bus zur Arbeit.']]},
+
+{k:'nebensatz',t:'Nebensätze: weil, dass, obwohl, wenn, als, ob',en:'Subordinate clauses',lv:'A2–B1',al:['nebensatz','nebensätze','subordinate clause','subordinate clauses','weil','dass','obwohl','wenn','als','ob','wenn oder als','wenn als','verb am ende','verb at the end','conjunctions','konjunktionen'],
+what:'Subordinate clauses start with a conjunction (weil, dass, obwohl, wenn, als, ob …) and the conjugated verb goes to the END. A comma always separates them from the main clause.',
+form:['Main clause, conjunction + subject … verb: Ich bleibe zu Hause, weil ich krank bin.','Subordinate clause first → the main clause starts with the verb: Weil ich krank bin, bleibe ich zu Hause.','With two verbs the conjugated one comes last: …, weil ich arbeiten muss. / …, dass er gekommen ist.','weil (because), dass (that), obwohl (although), wenn (if / whenever), als (when – once in the past), ob (whether), damit (so that), bevor, nachdem, während, seitdem, bis.'],
+when:['Giving reasons in speaking and writing (weil, da).','Giving opinions: Ich finde, dass … / Ich glaube, dass …','Conditions: Wenn ich Zeit habe, …','Memories: Als ich Kind war, …'],
+ex:[['Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.','I\'m learning German because I want to work in Germany.'],['Ich glaube, dass die Prüfung schwer ist.','I think that the exam is difficult.'],['Obwohl es regnete, sind wir spazieren gegangen.','Although it was raining, we went for a walk.'],['Wenn du Zeit hast, ruf mich an.','If you have time, call me.'],['Als ich zehn war, sind wir umgezogen.','When I was ten, we moved.'],['Weißt du, ob der Laden heute offen ist?','Do you know whether the shop is open today?']],
+mist:[['…, weil ich bin müde.','…, weil ich müde bin.','The verb goes to the end.'],['Wenn ich Kind war, …','Als ich Kind war, …','One event or period in the past → als.'],['Weil ich krank bin, ich bleibe zu Hause.','Weil ich krank bin, bleibe ich zu Hause.','After a subordinate clause the main clause starts with the verb.']],
+prac:[['Ich komme nicht, ___ ich arbeiten muss. (reason)','weil'],['___ ich jung war, habe ich viel gelesen.','Als'],['Er fragt, ___ du morgen kommst. (whether)','ob']]},
+
+{k:'konnektoren',t:'Konnektoren: deshalb, trotzdem, denn, außerdem',en:'Linking words',lv:'A2–B2',al:['konnektoren','connectors','linking words','connecting words','deshalb','trotzdem','denn','außerdem','ausserdem','deswegen','sonst','jedoch','verbindungswörter'],
+what:'Some linking words connect two main clauses. und, aber, oder, denn and sondern do not change the word order. Adverbs like deshalb or trotzdem take position 1, so the verb comes right after them.',
+form:['Position 0 – normal word order: und, aber, oder, denn, sondern: …, denn ich bin müde.','Position 1 – verb comes next: deshalb / deswegen / darum / daher (so, therefore), trotzdem / dennoch (nevertheless), außerdem (in addition), dann / danach / anschließend (then), sonst (otherwise), jedoch (however).','Ich bin müde, deshalb gehe ich ins Bett.'],
+when:['Making speech and writing coherent – examiners reward connectors at B1/B2.','Cause and consequence: Es regnet, deshalb bleiben wir zu Hause.','Contrast: Ich war müde, trotzdem habe ich gelernt.','Adding arguments in opinion texts: Außerdem …, Darüber hinaus …'],
+ex:[['Ich hatte Fieber, deshalb bin ich zu Hause geblieben.','I had a fever, so I stayed at home.'],['Das Wetter war schlecht, trotzdem war das Fest schön.','The weather was bad; nevertheless the festival was lovely.'],['Ich komme nicht mit, denn ich muss lernen.','I\'m not coming, because I have to study.'],['Wir haben gekocht, danach haben wir gegessen.','We cooked, then we ate.'],['Beeil dich, sonst verpassen wir den Bus.','Hurry up, otherwise we\'ll miss the bus.'],['Das Zimmer ist klein. Außerdem ist es teuer.','The room is small. In addition, it is expensive.']],
+mist:[['…, deshalb ich bleibe zu Hause.','…, deshalb bleibe ich zu Hause.','deshalb takes position 1 → the verb comes next.'],['…, denn ich müde bin.','…, denn ich bin müde.','denn does not move the verb (unlike weil).'],['Trotzdem ich bin gekommen.','Trotzdem bin ich gekommen.','Verb in position 2.']],
+prac:[['Ich habe Hunger, ___ esse ich jetzt. (so)','deshalb'],['Es war spät, ___ haben wir weitergearbeitet. (nevertheless)','trotzdem'],['Ich gehe nicht, ___ ich habe keine Zeit. (because, normal word order)','denn']]},
+
+{k:'relativ',t:'Relativsätze',en:'Relative clauses',lv:'B1–B2',al:['relativsatz','relativsätze','relativsaetze','relative clause','relative clauses','relativpronomen','relative pronoun','der die das relativ','dessen deren','who which'],
+what:'A relative clause gives more information about a noun. The relative pronoun takes its gender and number from the noun, and its case from its job inside the relative clause. The verb goes to the end.',
+form:['Nominativ: der / die / das / die – Akkusativ: den / die / das / die.','Dativ: dem / der / dem / denen – Genitiv: dessen / deren / dessen / deren.','With a preposition: preposition + pronoun: die Frau, mit der ich spreche.','Places: wo (die Stadt, wo ich wohne). After alles, etwas, nichts, das: was (Alles, was ich weiß …).'],
+when:['Adding information without starting a new sentence.','Describing people and things precisely in writing.','Definitions: Ein Bäcker ist ein Mann, der Brot backt.'],
+ex:[['Der Mann, der dort steht, ist mein Nachbar.','The man who is standing there is my neighbour.'],['Das ist die Frau, die ich gestern getroffen habe.','That\'s the woman I met yesterday.'],['Die Freunde, mit denen ich gefeiert habe, kommen aus Pune.','The friends I celebrated with come from Pune.'],['Das Kind, dessen Mutter Ärztin ist, spielt Klavier.','The child whose mother is a doctor plays the piano.'],['Alles, was du sagst, ist richtig.','Everything you say is right.']],
+mist:[['Der Film, den ich habe gesehen, …','Der Film, den ich gesehen habe, …','The conjugated verb goes to the end.'],['Die Frau, die ich helfe, …','Die Frau, der ich helfe, …','helfen + Dativ → der.'],['Das ist alles, das ich habe.','Das ist alles, was ich habe.','After alles → was.']],
+prac:[['Der Kollege, ___ ich gestern angerufen habe, …','den'],['Die Kinder, ___ wir Geschenke gegeben haben, …','denen'],['Die Stadt, in ___ ich lebe, ist groß.','der']]},
+
+{k:'passiv',t:'Passiv',en:'Passive voice',lv:'B1–B2',al:['passiv','passive','passive voice','vorgangspassiv','zustandspassiv','werden partizip','wird gemacht','passivsatz'],
+what:'The passive puts the focus on the action, not on who does it. The doer is often not mentioned at all.',
+form:['Vorgangspassiv: werden + Partizip II: Das Haus wird gebaut.','Präteritum: wurde + Partizip II: Das Haus wurde gebaut. Perfekt: ist + Partizip II + worden: Das Haus ist gebaut worden.','With modal verbs: Modalverb + Partizip II + werden: Das Formular muss ausgefüllt werden.','The doer (if needed): von + Dativ: Das Haus wurde von meinem Vater gebaut.','Zustandspassiv (the result): sein + Partizip II: Der Laden ist geschlossen.'],
+when:['Processes and instructions: Der Teig wird 20 Minuten gebacken.','News and formal texts: Das Gebäude wurde 1990 gebaut.','When the doer is unknown or unimportant: Mein Fahrrad wurde gestohlen.','B2 writing, to sound more formal.'],
+ex:[['Das Haus wird jedes Jahr vor Diwali geputzt.','The house is cleaned every year before Diwali.'],['Die Lampen wurden angezündet.','The lamps were lit.'],['Mein Handy ist gestohlen worden.','My phone has been stolen.'],['Die Rechnung muss bis Freitag bezahlt werden.','The bill must be paid by Friday.'],['Das Fest wird von allen gefeiert.','The festival is celebrated by everyone.'],['Der Laden ist geschlossen.','The shop is closed. (Zustandspassiv)']],
+mist:[['Das Haus wurde gebaut 1990.','Das Haus wurde 1990 gebaut.','The participle goes to the end.'],['Das Auto wird von mein Vater repariert.','Das Auto wird von meinem Vater repariert.','von + Dativ.'],['Der Brief ist geschrieben geworden.','Der Brief ist geschrieben worden.','The Perfekt passive uses worden (without ge-).']],
+prac:[['Die Briefe ___ gestern geschickt. (Präteritum)','wurden'],['Das Formular muss ausgefüllt ___.','werden'],['Der Dieb ist gefasst ___.','worden']]},
+
+{k:'konj2',t:'Konjunktiv II',en:'Subjunctive II (would, could, polite forms)',lv:'B1–B2',al:['konjunktiv ii','konjunktiv 2','konjunktiv2','konjunktiv','subjunctive','subjunctive 2','würde','wuerde','hätte','wäre','would','could','conditional','irreal','höflich','polite','wunsch','wishes'],
+what:'The Konjunktiv II is used for wishes, polite requests, advice and situations that are not real.',
+form:['würde + infinitive: Ich würde gern reisen.','Short forms (use these instead of würde): hätte, wäre, könnte, müsste, sollte, dürfte, wüsste, käme, ginge.','Unreal condition: Wenn + Konjunktiv II …, (dann) Konjunktiv II: Wenn ich Zeit hätte, würde ich kommen.','Past: hätte / wäre + Partizip II: Ich wäre gekommen. Ich hätte es gemacht.'],
+when:['Polite requests: Könnten Sie mir bitte helfen?','Advice: An deiner Stelle würde ich … / Du solltest …','Wishes: Ich hätte gern … / Wenn ich nur mehr Zeit hätte!','Unreal situations and regrets: Wenn ich das gewusst hätte, …'],
+ex:[['Könnten Sie mir bitte helfen?','Could you please help me?'],['Wenn ich mehr Zeit hätte, würde ich reisen.','If I had more time, I would travel.'],['An deiner Stelle würde ich früher anfangen.','If I were you, I would start earlier.'],['Ich wäre gern in Deutschland.','I\'d love to be in Germany.'],['Hätte ich das nur gewusst!','If only I had known that!'],['Du solltest mehr Deutsch sprechen.','You should speak more German.']],
+mist:[['Wenn ich würde reich sein, …','Wenn ich reich wäre, …','Use wäre / hätte instead of würde sein / haben.'],['Ich würde gehen, wenn ich Zeit habe.','Ich würde gehen, wenn ich Zeit hätte.','Unreal conditions: both parts in Konjunktiv II.'],['Könnten Sie mir helfen bitte?','Könnten Sie mir bitte helfen?','The infinitive goes to the end.']],
+prac:[['Wenn ich du ___, würde ich das machen.','wäre'],['___ Sie das Fenster schließen? (polite)','Könnten / Würden'],['Wenn wir Geld ___, würden wir ein Haus kaufen.','hätten']]},
+
+{k:'konj1',t:'Konjunktiv I (indirekte Rede)',en:'Reported speech',lv:'B2',al:['konjunktiv i','konjunktiv 1','konjunktiv1','indirekte rede','reported speech','indirect speech','er sagt er sei','sei habe'],
+what:'The Konjunktiv I is used to report what someone else said (indirect speech), mainly in news and formal writing.',
+form:['Stem + -e endings: er habe, er komme, er könne, er werde.','sein: ich sei, du seist, er sei, wir seien, ihr seiet, sie seien.','If the Konjunktiv I looks like the normal present (wir haben, sie kommen), use the Konjunktiv II instead (wir hätten, sie kämen).','Past: er habe … gemacht / er sei … gegangen. Future: er werde … kommen.'],
+when:['News: Der Minister sagte, er sei zufrieden.','Reports and formal summaries (B2/C1 reading and writing).','In everyday speech people usually say dass + normal verb or use the Konjunktiv II.'],
+ex:[['Er sagt, er sei krank.','He says he is ill.'],['Sie erklärte, sie habe keine Zeit.','She explained that she had no time.'],['Der Sprecher sagte, das Problem werde bald gelöst.','The spokesman said the problem would soon be solved.'],['Er behauptet, er sei gestern im Büro gewesen.','He claims he was in the office yesterday.'],['Die Kinder sagen, sie hätten Hunger.','The children say they are hungry. (Konjunktiv II replaces "haben")']],
+mist:[['Er sagt, er ist krank. (in a news text)','Er sagt, er sei krank.','Formal reported speech uses Konjunktiv I.'],['Sie sagen, sie haben keine Zeit.','Sie sagen, sie hätten keine Zeit.','"haben" looks like the present → use hätten.']],
+prac:[['Er sagt, er ___ (sein) müde.','sei'],['Sie meint, sie ___ (können) nicht kommen.','könne'],['Er sagt, er ___ das Buch gelesen.','habe']]},
+
+{k:'infzu',t:'Infinitiv mit zu, um … zu, ohne … zu, statt … zu',en:'Infinitive with zu',lv:'B1–B2',al:['infinitiv mit zu','zu infinitiv','zu-infinitiv','infinitive with zu','um zu','um ... zu','ohne zu','statt zu','anstatt zu','in order to'],
+what:'Many verbs and expressions are followed by zu + infinitive at the end of the sentence. um … zu expresses a purpose.',
+form:['Verb / expression + …, zu + infinitive: Ich versuche, pünktlich zu sein. Es ist wichtig, viel zu üben.','Common: versuchen, vergessen, anfangen, aufhören, hoffen, vorhaben, Lust haben, Zeit haben, es ist wichtig / schwer / schön.','um … zu (purpose, same subject): Ich lerne Deutsch, um in Berlin zu arbeiten. Different subjects → damit.','ohne … zu (without doing), statt … zu (instead of doing).','Separable verbs: zu goes in the middle: anzurufen, aufzustehen. No zu after modal verbs!'],
+when:['Talking about plans and hopes: Ich habe vor, nächstes Jahr umzuziehen.','Explaining your purpose: Ich spare, um ein Auto zu kaufen.','Formal writing: Es ist notwendig, die Unterlagen rechtzeitig einzureichen.'],
+ex:[['Ich versuche, jeden Tag Deutsch zu sprechen.','I try to speak German every day.'],['Ich spare Geld, um nach Deutschland zu fliegen.','I\'m saving money to fly to Germany.'],['Er ging, ohne sich zu verabschieden.','He left without saying goodbye.'],['Statt zu lernen, hat er ferngesehen.','Instead of studying, he watched TV.'],['Hast du Lust, mit uns zu feiern?','Do you feel like celebrating with us?'],['Vergiss nicht, mich anzurufen!','Don\'t forget to call me!']],
+mist:[['Ich möchte zu schlafen.','Ich möchte schlafen.','No zu after modal verbs.'],['Um ich Deutsch lerne, …','Um Deutsch zu lernen, …','um … zu has no subject of its own.'],['zu anrufen','anzurufen','zu goes between the prefix and the verb.']],
+prac:[['Ich habe vergessen, das Fenster ___ . (zumachen)','zuzumachen'],['Sie lernt Deutsch, ___ in Berlin zu arbeiten.','um'],['Er hört auf, ___ rauchen.','zu']]},
+
+{k:'komparativ',t:'Komparativ und Superlativ',en:'Comparison of adjectives',lv:'A2–B1',al:['komparativ','superlativ','comparative','superlative','comparison','vergleich','steigerung','als wie','besser','am besten','je desto'],
+what:'Adjectives and adverbs have three forms: positive (schnell), comparative (schneller) and superlative (am schnellsten / der schnellste).',
+form:['Comparative: -er; superlative: am -(e)sten: klein – kleiner – am kleinsten.','Many short adjectives add an umlaut: alt – älter – am ältesten; groß – größer – am größten; jung, warm, kalt, lang.','Irregular: gut – besser – am besten; viel – mehr – am meisten; gern – lieber – am liebsten; hoch – höher – am höchsten; nah – näher – am nächsten.','Comparing: größer als (bigger than); so groß wie (as big as).','Before a noun they take adjective endings: das größere Haus, der schönste Tag.'],
+when:['Comparing products, cities and plans: Die Wohnung ist billiger als die andere.','Saying what you prefer: Ich trinke lieber Tee.','Opinions in discussions: Am wichtigsten ist …'],
+ex:[['Berlin ist größer als München.','Berlin is bigger than Munich.'],['Diwali ist das schönste Fest des Jahres.','Diwali is the most beautiful festival of the year.'],['Ich trinke lieber Tee als Kaffee.','I prefer tea to coffee.'],['Mein Bruder ist so alt wie dein Bruder.','My brother is as old as your brother.'],['Am liebsten esse ich Süßigkeiten.','Most of all I like eating sweets.'],['Je mehr ich übe, desto besser spreche ich.','The more I practise, the better I speak.']],
+mist:[['Er ist größer wie ich.','Er ist größer als ich.','Comparative + als; equal → so … wie.'],['mehr gut','besser','gut is irregular.'],['der schönster Tag','der schönste Tag','Before a noun the superlative takes an adjective ending.']],
+prac:[['Das Wetter ist heute ___ (gut) als gestern.','besser'],['Er läuft am ___ . (schnell)','schnellsten'],['Sie ist genauso alt ___ ich.','wie']]},
+
+{k:'negation',t:'Negation: nicht, kein, sondern, doch',en:'Negation',lv:'A1–B1',al:['negation','nicht','kein','keine','verneinung','not','no','sondern','doch','nicht oder kein'],
+what:'German has two main words for "not": kein negates nouns, nicht negates everything else.',
+form:['kein (= no / not a) for nouns with ein or without article: kein, keine, keinen, keinem, keiner.','nicht for verbs, adjectives, adverbs, names and nouns with der/die/das/mein.','Position of nicht: at the end for the whole sentence, but before the end-position verb part (Ich habe ihn nicht gesehen), before adjectives (nicht schön) and before prepositional phrases (nicht nach Hause).','sondern (= but rather) after a negation: nicht heute, sondern morgen.','doch = "yes" in reply to a negative question.'],
+when:['Refusing and correcting: Das stimmt nicht.','Answering questions: Hast du Geschwister? – Nein, ich habe keine.','Contrasting: Ich komme nicht aus Delhi, sondern aus Pune.'],
+ex:[['Ich habe keine Zeit.','I have no time.'],['Das Essen ist nicht scharf.','The food isn\'t spicy.'],['Ich habe ihn nicht gesehen.','I didn\'t see him.'],['Das ist nicht mein Handy, sondern deins.','That\'s not my phone, it\'s yours.'],['Kommst du nicht mit? – Doch!','Aren\'t you coming? – Yes, I am!']],
+mist:[['Ich habe nicht Geld.','Ich habe kein Geld.','Nouns without an article → kein.'],['Ich habe gesehen nicht den Film.','Ich habe den Film nicht gesehen.','nicht comes before the participle.'],['Hast du keinen Hunger? – Ja, ich habe Hunger.','Doch, ich habe Hunger.','"doch" contradicts a negative question.']],
+prac:[['Ich trinke ___ Kaffee.','keinen'],['Er ist ___ zu Hause.','nicht'],['Das ist nicht rot, ___ blau.','sondern']]},
+
+{k:'imperativ',t:'Imperativ',en:'Imperative (commands and requests)',lv:'A1–A2',al:['imperativ','imperative','command','commands','befehl','aufforderung','request','instructions'],
+what:'The imperative is used for requests, instructions and advice. There are three forms: du, ihr and Sie.',
+form:['du: stem without -st (often without -e): Komm! Mach! Iss! Nimm! Lies! – no umlaut: fahren → Fahr!','ihr: the ihr-form without "ihr": Kommt! Macht!','Sie: verb + Sie: Kommen Sie! Warten Sie bitte!','sein: Sei! Seid! Seien Sie!','Separable prefix at the end: Ruf mich an! Softeners: bitte, mal, doch.'],
+when:['Instructions and directions: Gehen Sie geradeaus.','Recipes: Schneiden Sie die Zwiebeln.','Advice to friends: Mach dir keine Sorgen!','Polite requests with bitte / mal: Hilf mir bitte mal!'],
+ex:[['Komm bitte pünktlich!','Please come on time!'],['Ruf mich morgen an!','Call me tomorrow!'],['Nehmen Sie bitte Platz.','Please take a seat.'],['Seid leise, das Baby schläft!','Be quiet, the baby is sleeping!'],['Fahr vorsichtig!','Drive carefully!']],
+mist:[['Kommst!','Komm!','No -st in the du-imperative.'],['Fähr langsam!','Fahr langsam!','No umlaut in the imperative.'],['Anrufen mich!','Ruf mich an!','Separable prefix at the end.']],
+prac:[['___ den Text! (lesen, du)','Lies'],['___ hier! (warten, ihr)','Wartet'],['___ bitte ruhig. (sein, Sie)','Seien Sie']]},
+
+{k:'zweiteilig',t:'Zweiteilige Konnektoren',en:'Two-part connectors',lv:'B1–B2',al:['zweiteilige konnektoren','zweiteilig','two-part connectors','sowohl als auch','weder noch','entweder oder','nicht nur sondern auch','zwar aber','je desto','einerseits andererseits','paired conjunctions'],
+what:'Two-part connectors link ideas in a more elegant way. They are typical for B2 speaking and writing.',
+form:['sowohl … als auch (both … and); weder … noch (neither … nor); entweder … oder (either … or).','nicht nur … sondern auch (not only … but also); zwar … aber (it\'s true that … but).','einerseits … andererseits (on the one hand … on the other hand).','je + comparative … (verb at the end), desto/umso + comparative + verb …: Je mehr ich lerne, desto mehr verstehe ich.'],
+when:['B2 opinion texts and discussions.','Weighing pros and cons: Einerseits …, andererseits …','Listing alternatives or adding emphasis.'],
+ex:[['Ich spreche sowohl Marathi als auch Hindi.','I speak both Marathi and Hindi.'],['Er hat weder Zeit noch Geld.','He has neither time nor money.'],['Entweder kommst du mit, oder du bleibst hier.','Either you come along or you stay here.'],['Das Fest ist nicht nur schön, sondern auch wichtig für die Familie.','The festival is not only beautiful but also important for the family.'],['Die Wohnung ist zwar klein, aber gemütlich.','The flat is small, but cosy.'],['Je länger ich in Deutschland lebe, desto besser verstehe ich die Kultur.','The longer I live in Germany, the better I understand the culture.']],
+mist:[['weder Tee oder Kaffee','weder Tee noch Kaffee','The pairs are fixed.'],['Je mehr ich lerne, desto ich verstehe mehr.','Je mehr ich lerne, desto mehr verstehe ich.','desto + comparative, then the verb.'],['nicht nur … aber auch','nicht nur … sondern auch','The pairs are fixed.']],
+prac:[['Ich mag ___ Tee ___ Kaffee. (both … and)','sowohl … als auch'],['___ früher wir anfangen, ___ eher sind wir fertig.','Je … desto'],['Er ist ___ müde, ___ er arbeitet weiter.','zwar … aber']]},
+
+{k:'ndekl',t:'n-Deklination',en:'Weak masculine nouns',lv:'B1–B2',al:['n-deklination','n deklination','ndeklination','weak nouns','weak masculine','schwache nomen','herrn','kollegen','studenten'],
+what:'Some masculine nouns add -(e)n in every case except the Nominativ singular.',
+form:['Masculine nouns in -e for people and animals: der Junge, der Kollege, der Kunde, der Neffe, der Löwe.','Endings -ent, -ant, -ist, -at, -oge: der Student, der Praktikant, der Journalist, der Soldat, der Biologe.','Others: der Herr (den Herrn), der Mensch, der Nachbar, der Bauer, der Name (des Namens), der Gedanke.','Nom: der Kollege – Akk: den Kollegen – Dat: dem Kollegen – Gen: des Kollegen.'],
+when:['Letters and emails: an Herrn Müller.','Talking about colleagues, customers and neighbours.','B2 exams test it in grammar and gap-fill tasks.'],
+ex:[['Ich habe den Kollegen gefragt.','I asked the colleague.'],['Wir helfen dem Kunden.','We are helping the customer.'],['Das ist das Auto des Nachbarn.','That\'s the neighbour\'s car.'],['Ich schreibe Herrn Schmidt eine E-Mail.','I\'m writing an email to Mr Schmidt.'],['Kennst du den Studenten aus Indien?','Do you know the student from India?']],
+mist:[['Ich frage den Kollege.','Ich frage den Kollegen.','n-Deklination: -n in the Akkusativ.'],['mit dem Student','mit dem Studenten','-en in the Dativ.'],['an Herr Müller','an Herrn Müller','Herr → Herrn.']],
+prac:[['Ich sehe den ___ . (Junge)','Jungen'],['Das Buch gehört dem ___ . (Student)','Studenten'],['Das ist die Meinung des ___ . (Experte)','Experten']]},
+
+{k:'partizip',t:'Partizip I und II als Adjektiv',en:'Participles as adjectives',lv:'B2',al:['partizip als adjektiv','partizip i','partizip 1','partizipialattribut','participle','participles','present participle','weinende','erweitertes attribut'],
+what:'Participles can be used like adjectives before a noun, with normal adjective endings. They make texts compact and formal.',
+form:['Partizip I = infinitive + d (active, happening at the same time): das weinende Kind.','Partizip II (passive or finished): das gekochte Essen, die verkauften Tickets.','Extended attribute: details go between the article and the participle: die von meiner Mutter gekochten Speisen.'],
+when:['Formal writing and news: die steigenden Preise.','Compact descriptions instead of relative clauses.','B2/C1 reading texts.'],
+ex:[['Das lachende Kind spielt im Garten.','The laughing child is playing in the garden.'],['Wir aßen die frisch gebackenen Süßigkeiten.','We ate the freshly baked sweets.'],['Die steigenden Preise sind ein Problem.','Rising prices are a problem.'],['Das gestohlene Fahrrad wurde gefunden.','The stolen bike was found.'],['Die im Jahr 2020 gegründete Firma wächst schnell.','The company founded in 2020 is growing fast.']],
+mist:[['das weinend Kind','das weinende Kind','Participles before a noun need adjective endings.'],['die gebackene Kekse','die gebackenen Kekse','Plural after die → -en.']],
+prac:[['der ___ Hund (schlafen)','schlafende'],['die ___ Uhr (reparieren)','reparierte'],['ein ___ Argument (überzeugen)','überzeugendes']]},
+
+{k:'nominal',t:'Nominalisierung',en:'Turning verbs and clauses into nouns',lv:'B2',al:['nominalisierung','nominalization','nominalisation','nominalstil','verbalstil','noun form','substantivierung'],
+what:'In formal German, verbs, adjectives and whole clauses are often turned into nouns. This "Nominalstil" is typical for B2/C1 writing.',
+form:['Verb → noun: das + infinitive (das Lernen), -ung (bewerben → die Bewerbung), changed stem (abfahren → die Abfahrt).','Adjective → noun: -heit / -keit (frei → die Freiheit, möglich → die Möglichkeit).','weil → wegen + Gen; obwohl → trotz + Gen; wenn → bei + Dat; nachdem → nach + Dat; bevor → vor + Dat; während → während + Gen.'],
+when:['Formal letters and reports.','B2/C1 writing tasks.','News headlines.'],
+ex:[['Weil es regnete … → Wegen des Regens …','Because it was raining → because of the rain'],['Nachdem wir angekommen waren … → Nach unserer Ankunft …','After we had arrived → after our arrival'],['Obwohl er krank war … → Trotz seiner Krankheit …','Although he was ill → despite his illness'],['Wenn man sich bewirbt … → Bei der Bewerbung …','When applying → in the application'],['Das Lernen macht mir Spaß.','Learning is fun for me.']],
+mist:[['wegen dem Regen (formal text)','wegen des Regens','Formal writing: wegen + Genitiv.'],['Trotz er krank war, …','Trotz seiner Krankheit … / Obwohl er krank war, …','trotz is a preposition; obwohl is a conjunction.']],
+prac:[['bevor wir abfahren → vor unserer ___','Abfahrt'],['während wir essen → während des ___','Essens'],['weil es kalt ist → wegen der ___','Kälte']]},
+
+{k:'lassen',t:'Das Verb „lassen“',en:'lassen (let, have something done)',lv:'B1–B2',al:['lassen','let','have something done','lassen infinitiv','lass uns',"let's"],
+what:'lassen + infinitive has several meanings: have something done, allow someone to do something, and suggest something (lass uns …).',
+form:['ich lasse, du lässt, er/sie/es lässt, wir lassen, ihr lasst, sie lassen.','Have something done: Ich lasse mein Auto reparieren.','Allow: Meine Eltern lassen mich allein reisen.','Suggestion: Lass uns gehen! / Lasst uns anfangen!','Perfekt with another verb: double infinitive: Ich habe mein Auto reparieren lassen. On its own: Ich habe den Schlüssel zu Hause gelassen.','sich lassen = can be done: Das lässt sich lösen.'],
+when:['Services: hair, repairs, cleaning – Ich lasse mir die Haare schneiden.','Permission: Lässt du mich mal fahren?','Suggestions: Lass uns ins Kino gehen!'],
+ex:[['Ich lasse mir die Haare schneiden.','I\'m getting my hair cut.'],['Lass uns ins Kino gehen!','Let\'s go to the cinema!'],['Er lässt seine Kinder lange schlafen.','He lets his children sleep late.'],['Ich habe mein Handy reparieren lassen.','I had my phone repaired.'],['Ich habe meine Tasche im Bus gelassen.','I left my bag on the bus.'],['Das Problem lässt sich lösen.','The problem can be solved.']],
+mist:[['Ich habe mein Auto reparieren gelassen.','Ich habe mein Auto reparieren lassen.','With another infinitive the Perfekt uses "lassen", not "gelassen".'],['Du lasst mich nie fahren.','Du lässt mich nie fahren.','du lässt (with umlaut).']],
+prac:[['Ich ___ meinen Computer reparieren.','lasse'],['___ uns anfangen!','Lass'],['Er hat sich einen Anzug machen ___.','lassen']]}
+];
+
+/* ================= PDF WRITER (no library, works offline) ================= */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const WIN={'€':0x80,'‚':0x82,'„':0x84,'…':0x85,'‘':0x91,'’':0x92,'“':0x93,'”':0x94,'•':0x95,'–':0x96,'—':0x97};
+const XW={'Ä':667,'Ö':778,'Ü':722,'ß':611,'„':333,'“':333,'”':333,'‘':222,'’':222,'–':556,'—':1000,'•':350,'…':1000,'é':556};
+const pdfClean=s=>String(s).replace(/→/g,'->').replace(/←/g,'<-').replace(/[✓✔]/g,'').replace(/[^\u0000-ÿ€‚„…‘’“”•–—]/g,'');
+function cw(ch,bold){const c=ch.charCodeAt(0);const w=c>=32&&c<=126?HW[c-32]:(XW[ch]||556);return bold?w*1.06:w;}
+function tw(s,size,bold){let w=0;for(const ch of s)w+=cw(ch,bold);return w*size/1000;}
+function pstr(s){let o='';for(const ch of s){const c=ch.charCodeAt(0);
+  if(ch==='('||ch===')'||ch==='\\')o+='\\'+ch;else if(c>=32&&c<=126)o+=ch;
+  else{const b=WIN[ch]||(c>=160&&c<=255?c:0);if(b)o+='\\'+b.toString(8).padStart(3,'0');}}return o;}
+function PDF(){
+  const W=595,H=842,M=54,pages=[];let cur='',y=0;
+  const COL={ink:'0.09 0.20 0.23',muted:'0.37 0.47 0.50',brand:'0.06 0.49 0.50',red:'0.78 0.20 0.20',green:'0.12 0.55 0.32'};
+  const newPage=()=>{if(cur)pages.push(cur);cur='';y=H-M;};
+  const need=h=>{if(y-h<M+20)newPage();};
+  const put=(x,s,font,size,col)=>{cur+=`BT /${font} ${size} Tf ${COL[col||'ink']} rg ${x.toFixed(1)} ${y.toFixed(1)} Td (${pstr(s)}) Tj ET\n`;};
+  function wrap(s,size,bold,width){const words=s.split(/\s+/).filter(Boolean),lines=[];let line='';
+    words.forEach(w=>{const t=line?line+' '+w:w;if(tw(t,size,bold)<=width||!line)line=t;else{lines.push(line);line=w;}});if(line)lines.push(line);return lines;}
+  const api={
+    text(s,o){o=o||{};const size=o.size||11,font=o.font||'F1',bold=font==='F2',x=M+(o.indent||0),lh=size*1.38;
+      const lines=wrap(pdfClean(s),size,bold,W-M-x-(o.right||0));
+      lines.forEach((l,i)=>{need(lh);y-=lh;if(i===0&&o.bullet){put(x-12,o.bullet,'F2',size,o.bcol||'brand');}put(x,l,font,size,o.col);});
+      y-=o.after==null?3:o.after;},
+    heading(s){need(95);y-=10;api.text(s,{size:13.5,font:'F2',col:'brand',after:2});cur+=`${COL.brand} RG 0.8 w ${M} ${y.toFixed(1)} m ${W-M} ${y.toFixed(1)} l S\n`;y-=8;},
+    title(s,sub){need(70);api.text(s,{size:21,font:'F2',after:2});if(sub)api.text(sub,{size:11,col:'muted',after:4});cur+=`${COL.brand} RG 2 w ${M} ${y.toFixed(1)} m ${W-M} ${y.toFixed(1)} l S\n`;y-=10;},
+    gap(h){y-=h;},
+    keep(h){need(h);},
+    newPage,
+    build(){if(cur)pages.push(cur);const objs=[];const add=s=>{objs.push(s);return objs.length;};
+      add('<< /Type /Catalog /Pages 2 0 R >>');add('PAGES');
+      ['Helvetica','Helvetica-Bold','Helvetica-Oblique'].forEach(f=>add(`<< /Type /Font /Subtype /Type1 /BaseFont /${f} /Encoding /WinAnsiEncoding >>`));
+      const kids=[];pages.forEach((c,i)=>{c+=`BT /F1 8.5 Tf ${COL.muted} rg ${M} 30 Td (${pstr('Deutsch-Coach')}) Tj ET\nBT /F1 8.5 Tf ${COL.muted} rg ${W-M-40} 30 Td (${pstr('Seite '+(i+1)+' / '+pages.length)}) Tj ET\n`;
+        const cid=add(`<< /Length ${c.length} >>\nstream\n${c}endstream`);kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents ${cid} 0 R >>`));});
+      objs[1]=`<< /Type /Pages /Kids [${kids.map(k=>k+' 0 R').join(' ')}] /Count ${kids.length} >>`;
+      let out='%PDF-1.4\n';const offs=[];objs.forEach((o,i)=>{offs.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`;});
+      const x=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('');
+      out+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${x}\n%%EOF\n`;return out;}};
+  newPage();return api;}
+function topicToPdf(p,g){
+  p.title(g.t,g.en+'  ·  Level '+g.lv);
+  p.heading('What is it?');p.text(g.what);
+  p.heading('How it works');g.form.forEach(f=>p.text(f,{indent:14,bullet:'•'}));
+  p.heading('When do you use it? (situations)');g.when.forEach(f=>p.text(f,{indent:14,bullet:'•'}));
+  p.heading('Examples');g.ex.forEach((e,i)=>{p.keep(36);p.text(e[0],{font:'F2',indent:18,bullet:(i+1)+'.',after:0});p.text(e[1],{font:'F3',col:'muted',indent:18,after:6});});
+  p.heading('Common mistakes');g.mist.forEach(m=>{p.keep(50);p.text('Wrong:  '+m[0],{indent:14,col:'red',bullet:'x',bcol:'red',after:0});p.text('Right:  '+m[1],{indent:14,col:'green',font:'F2',after:0});if(m[2])p.text(m[2],{indent:14,col:'muted',font:'F3',after:7});else p.gap(7);});
+  p.heading('Practice');g.prac.forEach((q,i)=>p.text(q[0],{indent:18,bullet:(i+1)+'.'}));
+  p.gap(6);p.text('Answers: '+g.prac.map((q,i)=>(i+1)+') '+q[1]).join('   '),{size:9.5,col:'muted',font:'F3'});}
+function download(name,data,type){const b=new Blob([data],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);}
+function pdfBytes(s){const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u;}
+function makeTopicPdf(keys){const p=PDF();keys.forEach((k,i)=>{if(i)p.newPage();topicToPdf(p,GT.find(g=>g.k===k));});return p.build();}
+ACT.gpdf=t=>{const g=GT.find(x=>x.k===t.dataset.k);download('Grammatik - '+g.t.replace(/[^\p{L}0-9 ]/gu,' ').replace(/\s+/g,' ').trim()+'.pdf',pdfBytes(makeTopicPdf([g.k])),'application/pdf');toast('PDF downloaded');};
+ACT.gpdfall=()=>{download('Grammatik - alle Themen.pdf',pdfBytes(makeTopicPdf(GT.map(g=>g.k))),'application/pdf');toast('PDF with all '+GT.length+' topics downloaded');};
+
+/* ================= GRAMMAR CHAT ================= */
+const gn=s=>s.toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function findTopics(q){const n=gn(q);if(!n)return [];const qt=n.split(' ');
+  return GT.map(g=>{let s=0;[g.t,g.en].concat(g.al).forEach(a=>{const an=gn(a);if(!an)return;
+      if(n===an)s=Math.max(s,100);else if(n.includes(an))s=Math.max(s,20+an.length*2);else if(an.includes(n)&&n.length>=4)s=Math.max(s,10+n.length);
+      else{const at=an.split(' ');let hit=0;qt.forEach(w=>{if(w.length>=4&&at.some(x=>x===w||(x.length>=5&&lev(x,w)<=1)))hit++;});if(hit)s=Math.max(s,hit*8);}});
+    return {g,s};}).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);}
+const lvOrder=g=>({A:0,B:1})[g.lv[0]]*10+ +g.lv[1];
+function topicChips(list){return `<div class="chips">${list.map(g=>`<button class="sm" data-a="gask" data-k="${g.k}">${esc(g.t)} <span class="muted">${esc(g.lv)}</span></button>`).join('')}</div>`;}
+function lessonHtml(g){return `<h3 style="margin-top:10px">How it works</h3><ul>${g.form.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+ <h3>Examples</h3>${g.ex.map(e=>`<div class="pair"><div><b>${esc(e[0])}</b><div class="small muted">${esc(e[1])}</div></div><button class="sm" data-a="say" data-t="${esc(e[0].replace(/→.*$/,''))}">🔊</button></div>`).join('')}
+ <h3 style="margin-top:10px">Common mistakes</h3>${g.mist.map(m=>`<div class="small" style="margin:6px 0">❌ <mark>${esc(m[0])}</mark> → ✅ <b>${esc(m[1])}</b><div class="muted">${esc(m[2]||'')}</div></div>`).join('')}
+ <h3>Practice</h3><ol class="small">${g.prac.map(q=>`<li>${esc(q[0])} <details style="display:inline"><summary class="muted" style="display:inline;font-weight:400">answer</summary> <b>${esc(q[1])}</b></details></li>`).join('')}</ol>`;}
+function botTopicHtml(g,open){return `<div><b style="font-size:17px">${esc(g.t)}</b> <span class="chip" style="font-size:12px">${esc(g.lv)}</span><div class="small muted">${esc(g.en)}</div>
+ <p style="margin:8px 0">${esc(g.what)}</p><b>When do you use it?</b><ul style="margin:4px 0 8px 18px;padding:0">${g.when.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>
+ <b>Examples</b>${g.ex.slice(0,2).map(e=>`<div style="margin:4px 0"><i>${esc(e[0])}</i><div class="small muted">${esc(e[1])}</div></div>`).join('')}
+ <div class="row" style="margin-top:8px"><button class="btn" data-a="gpdf" data-k="${g.k}">📄 Download PDF</button><button class="btn alt" data-a="glesson">${open?'Hide':'📖 Full lesson'}</button></div>
+ <div class="gl" ${open?'':'hidden'}>${lessonHtml(g)}</div></div>`;}
+function botReply(q){const n=gn(q);
+  if(/^(all|list|topics|themen|alle|help|hilfe|menu)$/.test(n))return {list:1};
+  const r=findTopics(q);if(!r.length)return {none:1};
+  if(r.length>1&&r[1].s>=r[0].s&&r[0].s<100)return {maybe:r.slice(0,4).map(x=>x.g.k)};
+  return {k:r[0].g.k,also:r.slice(1,4).filter(x=>x.s>=r[0].s*0.6).map(x=>x.g.k)};}
+function renderMsg(m){if(m.r==='u')return `<div class="bub me">${esc(m.text)}</div>`;
+  let h='';const R=m.reply;
+  if(R.k){const g=GT.find(x=>x.k===R.k);h=botTopicHtml(g,false);if(R.also&&R.also.length)h+=`<div class="small muted" style="margin-top:8px">Related:</div>${topicChips(R.also.map(k=>GT.find(x=>x.k===k)))}`;}
+  else if(R.maybe)h=`Did you mean one of these?${topicChips(R.maybe.map(k=>GT.find(x=>x.k===k)))}`;
+  else if(R.list)h=`I have ${GT.length} topics. Tap one, or type its name:${topicChips(GT.slice().sort((a,b)=>lvOrder(a)-lvOrder(b)))}<button class="btn alt" data-a="gpdfall" style="margin-top:6px">📄 PDF with all topics</button>`;
+  else h=`Sorry, I don't have a lesson for “${esc(m.q)}” yet. Try a German or English grammar name, e.g. <i>Passiv</i>, <i>Konjunktiv II</i>, <i>weil / dass</i>, <i>adjective endings</i>, or type <b>list</b>.`;
+  return `<div class="bub them">${h}</div>`;}
+function renderChat(){const box=$('#chatbox');if(!box)return;
+  const intro=`<div class="bub them">👋 Type a grammar topic in German or English – for example <i>Perfekt</i>, <i>Wechselpräpositionen</i>, <i>relative clauses</i> or <i>wenn oder als</i>. I'll explain when you use it, show examples, and make a PDF you can download. Type <b>list</b> to see all ${GT.length} topics.</div>`;
+  box.innerHTML=intro+S.chat.map(renderMsg).join('');box.scrollTop=box.scrollHeight;}
+function sendChat(q){q=q.trim();if(!q)return;S.chat.push({r:'u',text:q});S.chat.push({r:'b',q,reply:botReply(q)});if(S.chat.length>80)S.chat=S.chat.slice(-80);save();renderChat();
+  const box=$('#chatbox');const last=box.lastElementChild;if(last&&last.previousElementSibling)box.scrollTop=last.previousElementSibling.offsetTop-box.offsetTop-8;}
+ACT.gsend=()=>{const i=$('#gin');sendChat(i.value);i.value='';i.focus();};
+ACT.gask=t=>{const g=GT.find(x=>x.k===t.dataset.k);S.chat.push({r:'u',text:g.t});S.chat.push({r:'b',q:g.t,reply:{k:g.k,also:[]}});save();renderChat();};
+ACT.glesson=t=>{const d=t.closest('.bub').querySelector('.gl');d.hidden=!d.hidden;t.textContent=d.hidden?'📖 Full lesson':'Hide';};
+ACT.gclear=()=>{S.chat=[];save();renderChat();};
+function renderGrammar(){$('#work').innerHTML=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">💬 Grammatik-Chat</h2><button class="sm x" data-a="gclear">Clear chat</button></div>
+  <div id="chatbox" class="chat"></div>
+  <div class="row" style="margin-top:10px"><input type="text" id="gin" style="flex:1;min-width:180px" placeholder="e.g. Passiv, Dativ, weil und dass…"><button class="btn" data-a="gsend">Send</button></div>
+  <p class="small muted">Answers come from a built-in library of ${GT.length} grammar topics (A1–B2), so it works offline. PDFs are made on your device.</p>`;
+  renderChat();$('#gin').addEventListener('keydown',e=>{if(e.key==='Enter')ACT.gsend();});}
+
+
+/* ================= DICTIONARY (German ⇄ English) ================= */
+const ART={m:'der',f:'die',n:'das'};
+const ARTCOL={der:'#2b6cd4',die:'#d14343',das:'#2a9d5c'};
+const DEFA={m:['der','den','dem','des'],f:['die','die','der','der'],n:['das','das','dem','des'],p:['die','die','den','der']};
+const EIN_AKK={m:'einen',f:'eine',n:'ein'},KEIN_AKK={m:'keinen',f:'keine',n:'kein'};
+const CASES=['Nominativ','Akkusativ','Dativ','Genitiv'];
+const capF=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const uml=s=>s.replace(/ä/g,'a').replace(/ö/g,'o').replace(/ü/g,'u');
+const uniq=a=>[...new Set(a.filter(Boolean))];
+function kTpl(a){const ps=a.split('|');const lab=ps.filter(x=>!/=/.test(x)).map(x=>x.trim());
+  const pr=(ps.find(x=>/^Präp\.?=/.test(x))||'').split('=')[1],ka=(ps.find(x=>/^Kas\.?=/.test(x))||'').split('=')[1];
+  if(pr)lab.push(pr.trim()+(ka?' + '+ka.trim():''));return lab.filter(Boolean);}
+function stripWiki(s){return s.replace(/<ref[^>]*\/>/g,'').replace(/<ref[\s\S]*?<\/ref>/g,'').replace(/<!--[\s\S]*?-->/g,'').replace(/<[^>]+>/g,'')
+  .replace(/\{\{(?:Ü|Üt)\|[^|}]*\|([^|}]*)[^}]*\}\}/g,'$1').replace(/\{\{K\|([^}]*)\}\}/g,(m,a)=>'('+kTpl(a).join(', ')+')')
+  .replace(/\{\{(ugs\.|fachspr\.|übertr\.|veraltet|selten|landsch\.|gehoben|geh\.|Pl\.|Sg\.|kPl\.|trans\.|intrans\.|refl\.|österr\.|schweiz\.|südd\.|norddt\.|salopp|derb|scherzh\.|abw\.)\}\}/g,'($1)')
+  .replace(/\{\{[^{}]*\}\}/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/'{2,}/g,'').replace(/&nbsp;/g,' ').replace(/\(\s*\)/g,'').replace(/\s+/g,' ').trim();}
+function section(txt,tpl){const i=txt.indexOf('{{'+tpl+'}}');if(i<0)return [];const rest=txt.slice(i+tpl.length+4);const end=rest.search(/\n\{\{[A-ZÄÖÜ][^}|]*\}\}\s*\n|\n=+ /);
+  return (end<0?rest:rest.slice(0,end)).split('\n').filter(l=>/^:/.test(l));}
+const links=lines=>uniq(lines.join(' ').match(/\[\[([^\]|#]+)/g)||[]).map(x=>x.slice(2).trim()).filter(x=>!/:/.test(x));
+function tplParams(txt,name){const i=txt.indexOf('{{'+name);if(i<0)return null;let d=0,j=i;for(;j<txt.length;j++){if(txt.startsWith('{{',j)){d++;j++;}else if(txt.startsWith('}}',j)){d--;j++;if(!d)break;}}
+  const body=txt.slice(i+2,j-1),o={};body.split(/\n\s*\|/).slice(1).forEach(p=>{const k=p.indexOf('=');if(k>0)o[p.slice(0,k).trim()]=p.slice(k+1).trim();});return o;}
+function nums(s){const out=[];s.split(/,\s*/).forEach(r=>{const m=r.match(/^(\d+)[a-z]?\s*[–-]\s*(\d+)/);if(m)for(let i=+m[1];i<=+m[2];i++)out.push(String(i));else{const n=r.match(/\d+/);if(n)out.push(n[0]);}});return out;}
+function trBySense(p,lang){const ln=(p.match(new RegExp('^\\*\\{\\{'+lang+'\\}\\}:.*$','m'))||[''])[0];const by={},all=[];
+  const re=/\[([^\]]+)\]([^\[]*)/g;let m;while((m=re.exec(ln))){const ws=(m[2].match(/\{\{Üt?\|[a-z-]+\|([^|}]+)/g)||[]).map(x=>x.replace(/\{\{Üt?\|[a-z-]+\|/,'').trim());
+    nums(m[1]).forEach(n=>{by[n]=uniq((by[n]||[]).concat(ws));});all.push(...ws);}
+  if(!all.length)all.push(...(ln.match(/\{\{Üt?\|[a-z-]+\|([^|}]+)/g)||[]).map(x=>x.replace(/\{\{Üt?\|[a-z-]+\|/,'').trim()));
+  return {by,all:uniq(all).slice(0,8)};}
+function parseEntry(title,wt){
+  const m=wt.match(/^==[^=\n]*\(\{\{Sprache\|Deutsch\}\}\)\s*==\s*$/m);if(!m)return null;
+  let de=wt.slice(m.index+m[0].length);const nx=de.search(/^==[^=\n]*\(\{\{Sprache\|/m);if(nx>=0)de=de.slice(0,nx);
+  const parts=de.split(/^(?====\s*\{\{Wortart)/m).filter(p=>/^===\s*\{\{Wortart/.test(p));
+  const ref=(de.match(/\{\{Grundformverweis[^|}]*\|([^|}#]+)/)||[])[1];
+  const out={title,pos:[],ref:ref?ref.trim():null};
+  parts.forEach(p=>{const head=p.split('\n')[0];const pos=(head.match(/\{\{Wortart\|([^|}]+)/)||[])[1]||'';
+    const e={pos};
+    const sub=tplParams(p,'Deutsch Substantiv Übersicht');
+    if(sub){const gs=['Genus','Genus 1','Genus 2'].map(k=>sub[k]).filter(Boolean);e.genus=gs.length?gs:((head.match(/\{\{([mfn])\}\}/g)||[]).map(x=>x[2]));
+      const g=k=>{const v=sub[k]||sub[k+' 1']||'';return /^(—|-|–)$/.test(v)?'':v;};
+      e.sg=g('Nominativ Singular')||title;e.pl=g('Nominativ Plural');e.gen=g('Genitiv Singular');
+      e.decl={};CASES.forEach(c=>{e.decl[c+' Singular']=g(c+' Singular');e.decl[c+' Plural']=g(c+' Plural');});}
+    else if(pos==='Substantiv'){const g=(head.match(/\{\{([mfn])\}\}/g)||[]).map(x=>x[2]);if(g.length){e.genus=g;e.sg=title;}}
+    const vb=tplParams(p,'Deutsch Verb Übersicht');
+    if(vb)e.verb={ich:vb['Präsens_ich'],du:vb['Präsens_du'],er:vb['Präsens_er, sie, es'],prat:vb['Präteritum_ich'],p2:vb['Partizip II'],hv:vb['Hilfsverb'],hv2:vb['Hilfsverb2']||vb['Hilfsverb 2'],k2:vb['Konjunktiv II_ich'],imp:vb['Imperativ Singular']};
+    const ad=tplParams(p,'Deutsch Adjektiv Übersicht');
+    if(ad)e.adj={pos:ad['Positiv'],komp:ad['Komparativ'],sup:ad['Superlativ']};
+    const rawB=section(p,'Bedeutungen');
+    e.labels=uniq([].concat(...rawB.map(l=>(l.match(/\{\{K\|([^}]*)\}\}/g)||[]).map(k=>kTpl(k.slice(4,-2))).reduce((a,x)=>a.concat(x),[]))).concat(...rawB.map(l=>(l.match(/\{\{(ugs\.|gehoben|geh\.|veraltet|salopp|derb|fachspr\.|österr\.|schweiz\.|südd\.|norddt\.|refl\.|trans\.|intrans\.)\}\}/g)||[]).map(x=>x.slice(2,-2)))));
+    e.senses=rawB.map(l=>{const n=(l.match(/^:\s*\[(\d+)/)||[])[1]||'';return {n,de:stripWiki(l.replace(/^:\s*(\[\d[^\]]*\])?\s*/,''))};}).filter(s=>s.de).slice(0,6);
+    e.ex=section(p,'Beispiele').map(l=>stripWiki(l.replace(/^:\s*(\[\d[^\]]*\])?\s*/,''))).filter(x=>x.length>3).slice(0,3);
+    e.fam=links(section(p,'Wortbildungen')).slice(0,16);
+    e.syn=links(section(p,'Synonyme').concat(section(p,'Sinnverwandte Wörter'))).filter(x=>x!==title).slice(0,12);
+    e.ant=links(section(p,'Gegenwörter')).slice(0,8);
+    const ph=ls=>uniq([].concat(...ls.map(l=>stripWiki(l.replace(/^:\s*(\[\d[^\]]*\])?\s*/,'')).split(/\s*[,;]\s+/)))).filter(x=>x.length>2&&x.length<70);
+    e.kw=ph(section(p,'Charakteristische Wortkombinationen')).slice(0,8);
+    e.idioms=ph(section(p,'Redewendungen')).slice(0,5);
+    const en=trBySense(p,'en'),mr=trBySense(p,'mr');e.en=en.all;e.enBy=en.by;e.mr=mr.all;
+    out.pos.push(e);});
+  return out;}
+async function wikiFetch(titles,host){const u='https://'+(host||'de')+'.wiktionary.org/w/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&redirects=1&titles='+encodeURIComponent(titles.join('|'));
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),12000);try{const r=await fetch(u,{signal:ac.signal});if(!r.ok)throw new Error('Wiktionary '+r.status);const j=await r.json();
+    const map={};((j.query&&j.query.pages)||[]).forEach(pg=>{if(!pg.missing&&pg.revisions)map[pg.title]=pg.revisions[0].slots.main.content;});
+    ((j.query&&j.query.redirects)||[]).concat((j.query&&j.query.normalized)||[]).forEach(r=>{if(map[r.to]&&!map[r.from])map[r.from]=map[r.to];});return map;}finally{clearTimeout(tm);}}
+async function mm(q,pair){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),10000);
+  try{const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(q)+'&langpair='+pair,{signal:ac.signal});if(!r.ok)return '';const j=await r.json();
+    const t=((j.responseData||{}).translatedText||'').trim();if(!t||/MYMEMORY|INVALID|QUERY LENGTH/i.test(t)||t.toLowerCase()===q.toLowerCase())return '';return t;}catch(e){return '';}finally{clearTimeout(tm);}}
+
+/* German lookup */
+async function lookup(q){
+  q=q.trim().replace(/^(der|die|das)\s+/i,'');if(!q)return null;
+  const cands=uniq([q,capF(q),q.toLowerCase()]);
+  let map={},err='';try{map=await wikiFetch(cands);}catch(e){err=e.name==='AbortError'?'timeout':(e.message||'offline');}
+  let entries=cands.map(t=>map[t]?parseEntry(t,map[t]):null).filter(e=>e&&(e.pos.length||e.ref));
+  entries=entries.filter((e,i)=>entries.findIndex(x=>x.title===e.title)===i);
+  for(const e of entries){e.pos=e.pos.filter(p=>!/Form$/.test(p.pos)||p.senses.length>1);
+    if(e.ref&&!e.pos.length){try{const m2=await wikiFetch([e.ref]);if(m2[e.ref]){const b=parseEntry(e.ref,m2[e.ref]);if(b)e.base=b;}}catch(x){}}}
+  const flat=entries.map(e=>e.base?Object.assign({},e.base,{from:e.title}):e).filter(e=>e.pos.length);
+  const res={q,t:Date.now(),entries:flat,err};
+  let en=[],mr=[];flat.forEach(e=>e.pos.forEach(p=>{en=en.concat(p.en);mr=mr.concat(p.mr);}));
+  const word=flat.length?flat[0].title:q;
+  if(!en.length&&(flat.length||!err)){const t=await mm(word,'de|en');if(t)res.enMT=t;}
+  if(!mr.length&&(flat.length||!err)){let t=await mm(word,'de|mr');if(!t&&(en[0]||res.enMT))t=await mm(en[0]||res.enMT,'en|mr');if(t)res.mrMT=t;}
+  if(!flat.length&&!res.enMT&&!res.mrMT)res[err?'offline':'notfound']=1;
+  return res;}
+
+/* English lookup (English Wiktionary: meanings, synonyms, German translations with gender) */
+function enClean(s){return s.replace(/<ref[\s\S]*?<\/ref>|<ref[^>]*\/>/g,'').replace(/\{\{lb\|en\|([^}]*)\}\}/g,(m,a)=>'('+a.split('|').filter(x=>!/=/.test(x)&&x!=='_').join(', ')+')')
+  .replace(/\{\{(?:l|m|w|vern|taxlink)\|(?:en\|)?([^|}]+)[^}]*\}\}/g,'$1').replace(/\{\{gloss\|([^}]*)\}\}/g,'($1)').replace(/\{\{[^{}]*\}\}/g,'').replace(/\[\[(?:[^\]|]*\|)?([^\]]*)\]\]/g,'$1').replace(/'{2,}/g,'').replace(/\(\s*\)/g,'').replace(/\s+/g,' ').trim();}
+const ENPOS=['Noun','Verb','Adjective','Adverb','Preposition','Conjunction','Pronoun','Interjection','Phrase'];
+function parseEn(title,wt,sub){
+  const m=wt.match(/^==English==\s*$/m);if(!m)return null;let s=wt.slice(m.index);const nx=s.slice(5).search(/^==[^=]/m);if(nx>=0)s=s.slice(0,nx+5);
+  const res={title,pos:[],syn:[],ant:[],trans:[],sub:/\{\{see translation subpage/.test(s)};
+  const syns=[],ants=[];
+  (s.match(/\{\{syn\|en\|[^}]*\}\}/g)||[]).forEach(t=>syns.push(...t.slice(2,-2).split('|').slice(2).filter(x=>!/=/.test(x))));
+  (s.match(/\{\{ant\|en\|[^}]*\}\}/g)||[]).forEach(t=>ants.push(...t.slice(2,-2).split('|').slice(2).filter(x=>!/=/.test(x))));
+  const secBody=name=>{const out=[];const re=new RegExp('^=+'+name+'=+\\s*$','gm');let mm;while((mm=re.exec(s))){const rest=s.slice(mm.index+mm[0].length);const e=rest.search(/^=/m);out.push(e<0?rest:rest.slice(0,e));}return out.join('\n');};
+  const sb=secBody('Synonyms'),ab=secBody('Antonyms');
+  syns.push(...(sb.match(/\{\{l\|en\|([^|}]+)/g)||[]).map(x=>x.replace('{{l|en|','')),...(sb.match(/\[\[([^\]|#:]+)/g)||[]).map(x=>x.slice(2)));
+  ants.push(...(ab.match(/\{\{l\|en\|([^|}]+)/g)||[]).map(x=>x.replace('{{l|en|','')),...(ab.match(/\[\[([^\]|#:]+)/g)||[]).map(x=>x.slice(2)));
+  res.syn=uniq(syns.map(x=>x.trim())).filter(x=>!/^Thesaurus/.test(x)&&x!==title).slice(0,12);res.ant=uniq(ants.map(x=>x.trim())).filter(x=>!/^Thesaurus/.test(x)).slice(0,8);
+  let curPos='';s.split('\n').forEach(l=>{const h=l.match(/^=+\s*([A-Za-z ]+?)\s*=+\s*$/);if(h&&ENPOS.includes(h[1])){curPos=h[1];res.pos.push({pos:curPos,defs:[]});return;}
+    if(/^# /.test(l)&&res.pos.length){const d=enClean(l.slice(2));const P=res.pos[res.pos.length-1];if(d&&P.defs.length<3)P.defs.push(d);}});
+  res.pos=res.pos.filter(p=>p.defs.length);
+  const bl=/\{\{trans-top\|([^}]*)\}\}([\s\S]*?)\{\{trans-bottom\}\}/g;let b;curPos='';
+  while((b=bl.exec(s))){const before=s.slice(0,b.index);const hs=before.match(/^=+\s*([A-Za-z ]+?)\s*=+\s*$/gm)||[];const ph=hs.reverse().map(x=>x.replace(/=/g,'').trim()).find(x=>ENPOS.includes(x))||'';
+    const gloss=b[1].split('|').filter(x=>!/=/.test(x))[0]||'';const ln=(b[2].match(/^\*\s*German:(.*)$/m)||[])[1];if(!ln)continue;
+    const de=[];(ln.match(/\{\{tt?\+?\|de\|[^}]+\}\}/g)||[]).forEach(t=>{const ps=t.slice(2,-2).split('|');const w=ps[2];if(!w)return;const g=ps.slice(3).filter(x=>!/=/.test(x)).map(x=>x[0]).filter(x=>'mfnp'.includes(x));de.push({w:w.trim(),g});});
+    if(de.length)res.trans.push({pos:ph,gloss:enClean(gloss),de:de.slice(0,6)});}
+  return res;}
+async function enLookup(q){q=q.trim();const cands=uniq([q,q.toLowerCase()]);let map={},err='';
+  try{map=await wikiFetch(cands,'en');}catch(e){err=e.name==='AbortError'?'timeout':(e.message||'offline');}
+  let r=null;for(const t of cands)if(map[t]){r=parseEn(t,map[t]);if(r)break;}
+  if(r&&r.sub&&!r.trans.length){try{const m2=await wikiFetch([r.title+'/translations'],'en');const tx=m2[r.title+'/translations'];if(tx){const r2=parseEn(r.title,tx);if(r2)r.trans=r2.trans;}}catch(e){}}
+  if(r&&!r.trans.length&&!err){const t=await mm(q,'en|de');if(t)r.mt=t;}
+  if(!r&&!err){const t=await mm(q,'en|de');if(t)r={title:q,pos:[],syn:[],ant:[],trans:[],mt:t};}
+  return {r,err};}
+
+/* ---------- rules for each word ---------- */
+const lessonBtn=k=>{const g=GT.find(x=>x.k===k);return g?`<button class="sm" data-a="glink" data-k="${k}">📘 ${esc(g.t)}</button>`:'';};
+const RULE_SUF=[[/(chen|lein)$/,'n','-chen / -lein (small things)'],[/ismus$/,'m','-ismus'],[/schaft$/,'f','-schaft'],[/(heit|keit)$/,'f','-heit / -keit'],[/ung$/,'f','-ung'],[/ling$/,'m','-ling'],[/ment$/,'n','-ment'],[/(t|s)ion$/,'f','-ion'],[/tät$/,'f','-tät'],[/(enz|anz)$/,'f','-enz / -anz'],[/(ant|ent|ist)$/,'m','-ant / -ent / -ist (people)'],[/eur$/,'m','-eur'],[/um$/,'n','-um'],[/ik$/,'f','-ik'],[/ur$/,'f','-ur'],[/ei$/,'f','-ei'],[/ie$/,'f','-ie'],[/or$/,'m','-or'],[/ig$/,'m','-ig'],[/ma$/,'n','-ma'],[/^Ge.+e$/,'n','Ge- … -e']];
+function nounRules(e,p){const g=(p.genus||[])[0],sg=p.sg||e.title,pl=p.pl,R=[],L=['artikel','kasus'];if(!ART[g])return {R:[`Used only in the plural: <b>die ${esc(sg)}</b>.`],L,table:''};
+  const r=RULE_SUF.find(x=>x[0].test(sg));
+  if(r)R.push(r[1]===g?`<b>Gender:</b> nouns ending in <b>${r[2]}</b> are ${ART[r[1]]} – this word follows the rule.`:`<b>Gender:</b> nouns ending in <b>${r[2]}</b> are usually ${ART[r[1]]}, but this one is <b>${ART[g]}</b> – an exception, learn it by heart.`);
+  else if(/e$/.test(sg))R.push(g==='f'?'<b>Gender:</b> most nouns ending in <b>-e</b> are feminine (die) – this word follows the rule.':g==='m'?'<b>Gender:</b> masculine nouns ending in <b>-e</b> are usually people or animals (der Junge, der Kunde).':'<b>Gender:</b> most nouns in -e are feminine, but this one is <b>das</b> – an exception.');
+  else if(g==='n'&&/en$/.test(sg)&&e.title===sg)R.push('<b>Gender:</b> if this is a verb used as a noun (das Essen, das Leben), it is always <b>das</b>.');
+  else R.push(`<b>Gender:</b> no reliable ending rule – always learn the word with its article: <b>${ART[g]} ${esc(sg)}</b>. If it is a compound noun, the LAST part decides the gender.`);
+  if(!pl)R.push('<b>Plural:</b> normally used only in the singular.');
+  else{let d;if(pl===sg)d='same form as the singular – only the article changes';
+    else if(pl.startsWith(sg))d='add <b>-'+esc(pl.slice(sg.length))+'</b>';
+    else if(uml(pl).startsWith(sg))d=pl.length===sg.length?'<b>umlaut</b> only':'<b>umlaut + -'+esc(pl.slice(sg.length))+'</b>';
+    else if(/(um|us|a)$/.test(sg))d='foreign ending changes (-um/-us/-a → -en)';else d='irregular – learn it';
+    let hint='';const end=pl.startsWith(sg)?pl.slice(sg.length):uml(pl).startsWith(sg)?pl.slice(sg.length):'';
+    if(g==='f'&&/^(e?n)$/.test(end))hint=' Feminine nouns almost always form the plural with -(e)n.';else if(end==='s')hint=' -s plurals are typical for foreign words and words ending in a vowel.';else if(/er$/.test(end))hint=' -er plurals (often with umlaut) are typical for neuter nouns.';
+    R.push(`<b>Plural:</b> die ${esc(pl)} – ${d}.${hint}`);
+    if(!/[ns]$/.test(pl))R.push(`<b>Dativ plural:</b> add -n: mit den ${esc(pl)}n.`);}
+  const akk=p.decl&&p.decl['Akkusativ Singular'];
+  if(g==='m'&&akk&&akk!==sg&&/n$/.test(akk)){R.push(`<b>n-Deklination:</b> this noun adds -(e)n in every case except the Nominativ singular: den/dem/des ${esc(akk)}.`);L.push('ndekl');}
+  else if(p.gen&&g!=='f')R.push(`<b>Genitiv:</b> des ${esc(p.gen)} (masculine and neuter nouns add -s or -es).`);
+  let table='';if(p.decl&&p.decl['Akkusativ Singular']){table=`<table class="t"><tr><th></th><th>Singular</th><th>Plural</th></tr>${CASES.map((c,i)=>`<tr><td>${c}</td><td><b style="color:${ARTCOL[DEFA[g][i]]||'inherit'}">${DEFA[g][i]}</b> ${esc(p.decl[c+' Singular']||'')}</td><td>${p.decl[c+' Plural']?`<b style="color:${ARTCOL.die}">${DEFA.p[i]}</b> ${esc(p.decl[c+' Plural'])}`:'–'}</td></tr>`).join('')}</table>`;}
+  return {R,L,table};}
+const MODALS=['können','müssen','dürfen','sollen','wollen','mögen','möchten'];
+function vparts(e,p){const v=p.verb||{},inf=e.title;const er=(v.er||'').trim().split(/\s+/);const prefix=er.length>1?er[er.length-1]:'';
+  const core=prefix&&inf.startsWith(prefix)?inf.slice(prefix.length):inf;const stem=/en$/.test(core)?core.slice(0,-2):core.slice(0,-1);
+  const sp=s=>{const a=(s||'').trim().split(/\s+/);return {m:a[0]||'',p:a.slice(1).join(' ')};};
+  return {v,inf,prefix,core,stem,ich:sp(v.ich),du:sp(v.du),er:sp((v.er||'').replace(/^(er|sie|es)\s+/,'')),prat:sp(v.prat),p2:v.p2||'',aux:/sein/.test(v.hv||'')&&!/haben/.test(v.hv||'')?'sein':'haben'};}
+function verbRules(e,p){const x=vparts(e,p),R=[],L=['perfekt'];if(!p.verb)return {R,L,table:''};
+  const pr=x.prat.m,reg=pr===x.stem+'te'||pr===x.stem+'ete';
+  if(pr&&x.p2){if(reg)R.push(`<b>Regular verb:</b> past = stem + -te (ich ${esc(pr)}), participle = ge- + stem + -t (${esc(x.p2)}).`);
+    else if(/t$/.test(x.p2))R.push(`<b>Mixed verb:</b> -te endings, but the stem changes: ${esc(x.inf)} – ${esc(x.v.prat)} – ${esc(x.p2)}.`);
+    else R.push(`<b>Irregular verb:</b> the stem changes. Learn the three forms: <b>${esc(x.inf)} – ${esc(x.v.prat)} – ${esc(x.p2)}</b>.`);}
+  const du=x.du.m;if(du&&du!==x.stem+'st'&&du!==x.stem+'est'&&du!==x.stem+'t'&&!['sein','haben','werden','wissen'].concat(MODALS).includes(x.core)){
+    let c='irregular present forms';if(/ä/.test(du)&&!/ä/.test(x.stem))c='a → ä';else if(/ie/.test(du)&&!/ie/.test(x.stem))c='e → ie';else if(/i/.test(du)&&/e/.test(x.stem))c='e → i';
+    R.push(`<b>Vowel change in the present (${c}):</b> only for du and er/sie/es – du ${esc(du)}, er ${esc(x.er.m)}. The other forms are normal.`);}
+  if(x.prefix){R.push(`<b>Separable verb</b> (prefix „${esc(x.prefix)}-“): in a main clause the prefix goes to the END – „Ich ${esc(x.ich.m)} heute ${esc(x.prefix)}.“ In a weil/dass clause it stays together: „…, weil ich heute ${esc(x.inf)}.“ Perfekt: ge in the middle (${esc(x.p2)}).`);L.push('trennbar');}
+  else if(/^(be|emp|ent|er|miss|ver|zer)/.test(x.inf)&&x.p2&&!/^ge/.test(x.p2)){R.push(`<b>Inseparable prefix:</b> the verb never splits and the participle has no ge- (${esc(x.p2)}).`);L.push('trennbar');}
+  else if(/ieren$/.test(x.inf))R.push(`<b>-ieren verb:</b> no ge- in the participle (${esc(x.p2)}).`);
+  if(x.v.hv2||/haben.*sein|sein.*haben/.test(x.v.hv||''))R.push('<b>Perfekt with haben OR sein:</b> sein for movement (Ich bin nach Berlin gefahren), haben with a direct object (Ich habe das Auto gefahren).');
+  else if(x.aux==='sein')R.push(`<b>Perfekt with SEIN</b> (ist ${esc(x.p2)}): verbs of movement from A to B or a change of state take sein.`);
+  else if(x.p2)R.push(`<b>Perfekt with HABEN</b> (hat ${esc(x.p2)}) – like most verbs.`);
+  const lab=p.labels||[];if(lab.includes('refl.')){R.push('<b>Reflexive use:</b> with mich / dich / sich … (see the meanings below).');L.push('reflexiv');}
+  const preps=lab.filter(l=>/\+/.test(l));if(preps.length){R.push(`<b>Typical preposition:</b> ${preps.map(esc).join(', ')}.`);L.push('verbprap');}
+  if(lab.includes('trans.'))R.push('<b>Transitive:</b> takes a direct object in the Akkusativ.');else if(lab.includes('intrans.'))R.push('<b>Intransitive:</b> no Akkusativ object.');
+  if(MODALS.includes(x.inf)){R.push('<b>Modal verb:</b> the second verb goes to the end as an infinitive, without zu.');L.push('modal');}
+  const wir=(x.core==='sein'?'sind':x.core)+(x.prefix?' '+x.prefix:''),ihr=(x.core==='sein'?'seid':x.stem+(/[td]$|[^aeiouhlr][mn]$/.test(x.stem)?'et':'t'))+(x.prefix?' '+x.prefix:'');
+  const rows=[['ich',x.v.ich],['du',x.v.du],['er / sie / es',(x.v.er||'').replace(/^(er|sie|es)\s+/,'')],['wir',wir],['ihr',ihr],['sie / Sie',wir]];
+  const table=`<table class="t"><tr><th colspan="2">Präsens</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td><b>${esc(r[1]||'')}</b></td></tr>`).join('')}</table>
+   <p class="small" style="margin:6px 0 0">Präteritum: ich ${esc(x.v.prat||'–')} · Perfekt: ${x.aux==='sein'?'ich bin':'ich habe'} ${esc(x.p2||'–')} · Konjunktiv II: ich ${esc(x.v.k2||'–')} · Imperativ: ${esc(x.v.imp||'–')}</p>`;
+  return {R,L,table};}
+function adjStem(a){if(a==='hoch')return 'hoh';if(/(au|eu)er$/.test(a))return a.slice(0,-2)+'r';if(/el$/.test(a))return a.slice(0,-2)+'l';if(/e$/.test(a))return a.slice(0,-1);return a;}
+function adjRules(e,p){const a=p.adj||{pos:e.title},base=a.pos||e.title,R=[],L=['adjektiv','komparativ'];
+  if(a.komp){const k=a.komp;let d;if(k===base+'er'||k===base+'r')d='regular: + -er / am + -sten';else if(uml(k).startsWith(base)||uml(k)===base+'er')d='short adjective with <b>umlaut</b>';else if(/(el|er)$/.test(base)&&k===adjStem(base)+'er')d='adjectives in -el / -er drop the e';else d='<b>irregular</b> – learn it';
+    R.push(`<b>Comparison:</b> ${esc(base)} – ${esc(k)} – am ${esc(a.sup||'')} (${d}).${/esten$/.test(a.sup||'')?' After d, t, s, ß, z the superlative adds -esten.':''}`);}
+  else if(p.adj)R.push('<b>Comparison:</b> no comparative forms.');
+  const s=adjStem(base);
+  R.push(`<b>Endings:</b> before a noun it needs an ending – ein ${esc(s)}er Tag · eine ${esc(s)}e Stadt · ein ${esc(s)}es Haus · mit ${esc(s)}en Freunden. After sein / werden there is no ending: Das ist ${esc(base)}.`);
+  return {R,L,table:''};}
+const P_AKK=['durch','für','gegen','ohne','um','bis','entlang'],P_DAT=['aus','außer','bei','gegenüber','mit','nach','seit','von','zu','ab'],P_WEC=['an','auf','hinter','in','neben','über','unter','vor','zwischen'],P_GEN=['wegen','trotz','während','statt','anstatt','innerhalb','außerhalb'];
+const C_COORD=['und','oder','aber','denn','sondern','doch'],ADV1=['deshalb','deswegen','darum','daher','trotzdem','dennoch','außerdem','dann','danach','anschließend','sonst','jedoch','zunächst','schließlich','also','allerdings'];
+function otherRules(e,p){const w=e.title.toLowerCase(),R=[],L=[];
+  if(/Präposition/.test(p.pos)||P_AKK.concat(P_DAT,P_WEC,P_GEN).includes(w)){
+    if(P_AKK.includes(w))R.push(`<b>Preposition + Akkusativ:</b> always – ${esc(w)} den / die / das (${esc(w)} mich).`);
+    else if(P_DAT.includes(w))R.push(`<b>Preposition + Dativ:</b> always – ${esc(w)} dem / der / dem / den (${esc(w)} mir).`);
+    else if(P_WEC.includes(w)){R.push(`<b>Two-way preposition:</b> Wohin? (movement) → Akkusativ: ${esc(w)} den Tisch. Wo? (position) → Dativ: ${esc(w)} dem Tisch.`);L.push('wechsel');}
+    else if(P_GEN.includes(w))R.push(`<b>Preposition + Genitiv</b> (formal): ${esc(w)} des Regens. In speech people often use the Dativ.`);
+    L.push('praep');}
+  if(/Subjunktion/.test(p.pos)){R.push(`<b>Subordinating conjunction:</b> comma before it, and the conjugated verb goes to the END: „…, ${esc(w)} ich keine Zeit habe.“`);L.push('nebensatz');}
+  else if(C_COORD.includes(w)){R.push('<b>Linking word (position 0):</b> it does not change the word order: „…, '+esc(w)+' ich habe keine Zeit.“');L.push('konnektoren');}
+  else if(ADV1.includes(w)){R.push(`<b>Takes position 1:</b> the verb comes directly after it: „${esc(capF(w))} habe ich keine Zeit.“`);L.push('konnektoren');}
+  else if(/Adverb/.test(p.pos))R.push('<b>Adverb:</b> never takes an ending.');
+  return {R,L,table:''};}
+function rulesFor(e,p){if(p.genus&&p.genus.length)return nounRules(e,p);if(p.verb)return verbRules(e,p);if(/Adjektiv/.test(p.pos))return adjRules(e,p);return otherRules(e,p);}
+
+/* ---------- how to use it when speaking ---------- */
+const REG=[[/^(ugs\.|umgangssprachlich)$/,'💬 <b>Colloquial (ugs.):</b> very common in everyday conversation – avoid it in formal letters and exam texts.'],[/^(salopp|derb|vulgär)$/,'⚠️ <b>Slang / rude:</b> only with close friends – careful!'],[/^(gehoben|geh\.)$/,'🎩 <b>Formal / elevated:</b> more common in writing; in conversation people usually use a simpler word.'],[/^veraltet$/,'🕰️ <b>Old-fashioned:</b> you will read it, but rarely hear it.'],[/^fachspr\.$/,'🔬 <b>Technical term</b> – used by specialists.'],[/^(österr\.|schweiz\.|südd\.|norddt\.)$/,'📍 <b>Regional:</b> mainly used in one region ($1).']];
+function speakFor(e,p){const notes=[],lines=[];const lab=p.labels||[];
+  REG.forEach(r=>{const l=lab.find(x=>r[0].test(x));if(l)notes.push(r[1].replace('$1',esc(l)));});
+  const g=(p.genus||[])[0];
+  if(ART[g]){const sg=p.sg||e.title,akk=(p.decl&&p.decl['Akkusativ Singular'])||sg;
+    lines.push([`Wo ist ${DEFA[g][0]} ${sg}?`,'Where is the …?'],[`Ich brauche ${EIN_AKK[g]} ${akk}.`,'I need a …'],[`Hast du ${EIN_AKK[g]} ${akk}?`,'Do you have a …? (to a friend)'],[`Ich habe ${KEIN_AKK[g]} ${akk}.`,'I don\'t have a … (kein, not „nicht ein“)']);
+    if(p.pl)lines.push([`Wie viele ${p.pl} gibt es?`,'How many … are there?']);
+    notes.push(`In fast speech „ein / eine“ often sounds like „'n / 'ne“: „Hast du 'n ${akk}?“ – fine in conversation, but write the full form.`);}
+  else if(p.verb){const x=vparts(e,p),pre=x.prefix?' '+x.prefix:'',aux=x.aux==='sein'?'bin':'habe';
+    if(x.ich.m)lines.push([`Ich ${x.ich.m} heute …${pre}.`,'I … today. (present)']);
+    if(x.du.m)lines.push([`${capF(x.du.m)} du …${pre}?`,'Do you …? (to a friend)']);
+    if(x.p2)lines.push([`Gestern ${aux} ich … ${x.p2}.`,'Yesterday I … (spoken past = Perfekt)']);
+    if(!MODALS.includes(x.inf)){lines.push([`Ich möchte … ${x.inf}.`,'I\'d like to …'],[`Könnten Sie bitte … ${x.inf}?`,'Could you please …? (polite)']);}
+    if(x.v.imp)lines.push([`${capF(x.v.imp.replace(/!$/,'').trim())}!`,'Imperative (to a friend)']);
+    if(['sein','haben'].concat(MODALS).includes(x.inf))notes.push(`For ${esc(x.inf)}, Germans use the <b>Präteritum</b> when they talk about the past: „ich ${esc(x.v.prat||'')}“ – not the Perfekt.`);
+    else if(x.p2&&x.v.prat)notes.push(`When you talk about the past in conversation, use the <b>Perfekt</b>: „Ich ${aux} … ${esc(x.p2)}.“ The Präteritum „ich ${esc(x.v.prat)}“ is mainly for written stories.`);}
+  else if(/Adjektiv/.test(p.pos)){const a=p.adj||{},b=a.pos||e.title;
+    lines.push([`Das ist ${b}!`,'That\'s …!'],[`Das finde ich ${b}.`,'I think that\'s … (giving your opinion)'],[`Es war wirklich ${b}.`,'It was really …']);
+    if(a.komp)lines.push([`Das ist noch ${a.komp}.`,'That\'s even …']);if(a.sup)lines.push([`Am ${a.sup} ist …`,'The most … is …']);
+    notes.push(`To sound natural, make it stronger with <b>echt, richtig, total, ziemlich</b>: „echt ${esc(b)}“ (echt and total are informal).`);}
+  return {notes,lines};}
+
+/* ---------- rendering ---------- */
+function speakEn(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';const v=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+ACT.sayen=t=>speakEn(t.dataset.t);
+ACT.glink=t=>{const k=t.dataset.k;mode='gram';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t==='gram'));$('#bankBox').style.display='none';$('#histBox').style.display='none';$('#result').innerHTML='';renderGrammar();const g=GT.find(x=>x.k===k);S.chat.push({r:'u',text:g.t});S.chat.push({r:'b',q:g.t,reply:{k,also:[]}});save();renderChat();window.scrollTo(0,0);};
+const wordBtn=(w,lang)=>`<button class="sm" data-a="dgo" data-w="${esc(w)}" data-l="${lang||'de'}">${esc(w)}</button>`;
+function artOf(p){return p.genus&&p.genus.length?p.genus.map(g=>ART[g]||'die (Pl.)').join(' / '):'';}
+function posCard(e,p,res,first){if(!p.senses)p.senses=(p.mean||[]).map(x=>({n:'',de:x}));['fam','syn','ant','kw','idioms','ex','en','mr','labels'].forEach(k=>p[k]=p[k]||[]);let h=`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:8px"><span class="chip">${esc(p.pos||'Wort')}</span>`;
+  const art=artOf(p);if(art)h+=`<div class="dl" style="font-size:22px">${art.split(' / ').map(a=>`<b style="color:${ARTCOL[a.slice(0,3)]||'inherit'}">${esc(a)}</b>`).join(' / ')} ${esc(p.sg||e.title)}${p.pl?` <span class="small muted">· Plural: die ${esc(p.pl)}</span>`:''}</div>`;
+  /* meanings */
+  if(p.senses.length){h+=`<div class="dl"><b>📌 Meanings &amp; explanation</b><ol style="margin:4px 0 0 18px;padding:0">${p.senses.map(s=>{const en=(p.enBy||{})[s.n]||[];return `<li>${en.length?`<b>${esc(en.join(', '))}</b> – `:''}<span class="${en.length?'muted':''}">${esc(s.de)}</span></li>`;}).join('')}</ol></div>`;}
+  /* noun forms for verbs / adjectives */
+  const nouns=(p.fam||[]).filter(w=>/^[A-ZÄÖÜ]/.test(w)&&!/\s/.test(w));
+  if(p.verb)h+=`<div class="dl"><b>🔤 Noun form:</b> <b style="color:${ARTCOL.das}">das</b> ${esc(capF(e.title))} (the verb as a noun)${nouns.length?' · related: '+nouns.slice(0,8).map(w=>wordBtn(w)).join(' '):''}</div>`;
+  else if(/Adjektiv/.test(p.pos))h+=`<div class="dl"><b>🔤 Noun form:</b> das ${esc(capF(adjStem(e.title)))}e (the … thing) · der/die ${esc(capF(adjStem(e.title)))}e (the … person)${nouns.length?' · related: '+nouns.slice(0,8).map(w=>wordBtn(w)).join(' '):''}</div>`;
+  else if(nouns.length)h+=`<div class="dl"><b>🔤 Word family:</b> ${nouns.slice(0,8).map(w=>wordBtn(w)).join(' ')}</div>`;
+  /* synonyms */
+  if(p.syn.length||p.ant.length)h+=`<div class="dl">${p.syn.length?`<b>🔁 Synonyms:</b> ${p.syn.map(w=>wordBtn(w)).join(' ')}`:''}${p.ant.length?`<div style="margin-top:4px"><b>↔️ Opposites:</b> ${p.ant.map(w=>wordBtn(w)).join(' ')}</div>`:''}</div>`;
+  else h+=`<div class="dl small muted">🔁 No synonyms listed for this word.</div>`;
+  /* rules */
+  const R=rulesFor(e,p);
+  if(R.R.length||R.table)h+=`<div class="dl" style="background:var(--brand-l);border-radius:12px;padding:10px 12px"><b>📏 Rules</b><ul style="margin:4px 0 0 18px;padding:0">${R.R.map(r=>`<li style="margin:3px 0">${r}</li>`).join('')}</ul>
+    ${R.table?`<details style="margin-top:6px"><summary class="small">${p.verb?'Conjugation table':'All cases (declension)'}</summary><div style="margin-top:6px">${R.table}</div></details>`:''}
+    ${R.L.length?`<div class="chips" style="margin-bottom:0">${uniq(R.L).map(lessonBtn).join('')}</div>`:''}</div>`;
+  /* speaking */
+  const sp=speakFor(e,p);
+  if(sp.lines.length||sp.notes.length||p.kw.length||p.idioms.length||p.ex.length){h+=`<div class="dl"><b>🗣️ How to use it when speaking</b>`;
+    sp.notes.forEach(n=>h+=`<p class="small" style="margin:4px 0">${n}</p>`);
+    if(sp.lines.length)h+=`<div class="small muted" style="margin-top:4px">Everyday sentence patterns (fill in the … – not every pattern suits every word):</div>${sp.lines.map(l=>`<div class="pair"><div><b>${esc(l[0])}</b><div class="small muted">${esc(l[1])}</div></div><button class="sm" data-a="say" data-t="${esc(l[0].replace(/…/g,''))}">🔊</button></div>`).join('')}`;
+    if(p.kw.length)h+=`<div style="margin-top:6px"><span class="small muted">Common combinations:</span><div class="chips">${p.kw.map(k=>`<span class="chip" data-a="say" data-t="${esc(k)}" style="cursor:pointer">${esc(k)} 🔊</span>`).join('')}</div></div>`;
+    if(p.idioms.length)h+=`<div><span class="small muted">Idioms:</span><div class="chips">${p.idioms.map(k=>`<span class="chip" data-a="say" data-t="${esc(k)}" style="cursor:pointer">${esc(k)} 🔊</span>`).join('')}</div></div>`;
+    if(p.ex.length)h+=`<div><span class="small muted">Real examples:</span>${p.ex.slice(0,2).map(x=>`<div><i>${esc(x)}</i> <button class="sm x" data-a="say" data-t="${esc(x)}">🔊</button></div>`).join('')}</div>`;
+    h+=`</div>`;}
+  if(p.verb&&R.L)0;
+  return h+`</div>`;}
+function deCard(res,label){if(!res)return '';
+  if(res.offline)return `<div class="card">${netHelp(res.err)}</div>`;
+  if(res.notfound)return `<div class="card"><h2>${esc(res.q)}</h2><p>Not found as a German word. Check the spelling (ä, ö, ü, ß) or try the basic form (<i>gehen</i> instead of <i>ging</i>). If it's an English word, choose <b>🇬🇧 English → German</b> above.</p></div>`;
+  let h='';const en=[],mr=[];res.entries.forEach(e=>e.pos.forEach(p=>{en.push(...p.en);mr.push(...p.mr);}));const EN=uniq(en).slice(0,8),MR=uniq(mr).slice(0,6);
+  res.entries.forEach((e,ei)=>{h+=`<div class="card">${label&&ei===0?`<div class="small muted">${label}</div>`:''}${e.from?`<div class="small muted">„${esc(e.from)}“ is a form of:</div>`:''}
+    <div class="row"><span class="small muted">🇩🇪</span><h2 style="margin:0">${esc(e.title)}</h2><button class="sm" data-a="say" data-t="${esc(e.title)}">🔊</button><button class="sm" data-a="say" data-t="${esc(e.title)}" data-r=".6">🐢</button></div>`;
+    if(ei===0)h+=`<div class="dl"><span class="muted small">🇬🇧 English</span><div>${EN.length?EN.map(w=>`<span>${esc(w)}</span>`).join(', '):res.enMT?esc(res.enMT)+' <span class="small muted">(machine translation)</span>':'–'}</div></div>
+      <div class="dl"><span class="muted small">🇮🇳 मराठी (Marathi)</span><div style="font-size:18px">${MR.length?esc(MR.join(', ')):res.mrMT?esc(res.mrMT)+' <span class="small muted">(machine translation – may be imprecise)</span>':'<span class="muted">not available</span>'}</div>
+      <a class="small" target="_blank" rel="noopener" href="https://translate.google.com/?sl=de&tl=mr&text=${encodeURIComponent(e.title)}">Check in Google Translate ↗</a></div>`;
+    e.pos.forEach((p,pi)=>h+=posCard(e,p,res,pi===0));
+    const g=(e.pos.find(p=>p.genus&&p.genus.length)||{}).genus,art=g?ART[g[0]]:'';
+    h+=`<div class="row" style="margin-top:10px"><button class="btn alt" data-a="dbank" data-w="${esc((art?art+' ':'')+e.title)}" data-m="${esc(EN.slice(0,2).join(', ')||res.enMT||'')}">＋ Add to my word bank</button><a class="small" target="_blank" rel="noopener" href="https://de.wiktionary.org/wiki/${encodeURIComponent(e.title)}">Wiktionary ↗</a></div></div>`;});
+  if(!res.entries.length)h+=`<div class="card"><h2>${esc(res.q)}</h2><div class="dl"><span class="muted small">🇬🇧 English</span><div>${esc(res.enMT||'–')}</div></div><div class="dl"><span class="muted small">🇮🇳 मराठी</span><div>${esc(res.mrMT||'not available')}</div></div><p class="small muted">Not in the dictionary – machine translation only, so no article, rules or synonyms.</p><button class="btn alt" data-a="dbank" data-w="${esc(res.q)}" data-m="${esc(res.enMT||'')}">＋ Add to my word bank</button></div>`;
+  return h;}
+function enCard(r){if(!r)return '';
+  let h=`<div class="card"><div class="row"><span class="small muted">🇬🇧 English word</span></div><div class="row"><h2 style="margin:0">${esc(r.title)}</h2><button class="sm" data-a="sayen" data-t="${esc(r.title)}">🔊</button></div>`;
+  if(r.pos.length)h+=`<div class="dl"><b>📌 Meaning in English</b>${r.pos.map(p=>`<div class="small" style="margin-top:4px"><span class="chip" style="font-size:12px">${esc(p.pos)}</span><ol style="margin:2px 0 0 18px;padding:0">${p.defs.map(d=>`<li>${esc(d)}</li>`).join('')}</ol></div>`).join('')}</div>`;
+  if(r.syn.length||r.ant.length)h+=`<div class="dl">${r.syn.length?`<b>🔁 English synonyms:</b> ${r.syn.map(w=>wordBtn(w,'en')).join(' ')}`:''}${r.ant.length?`<div style="margin-top:4px"><b>↔️ Opposites:</b> ${r.ant.map(w=>wordBtn(w,'en')).join(' ')}</div>`:''}</div>`;
+  if(r.trans.length){h+=`<div class="dl"><b>🇩🇪 In German</b> <span class="small muted">– pick the word that fits your meaning, tap it for rules and speaking help</span>${r.trans.slice(0,8).map(t=>`<div class="pair" style="flex-wrap:wrap"><div style="min-width:140px"><span class="small muted">${t.pos?esc(t.pos)+' · ':''}${esc(t.gloss||'')}</span><div>${t.de.map(d=>{const a=d.g.length&&d.g[0]!=='p'?ART[d.g[0]]:d.g[0]==='p'?'die':'';return `<button class="sm" data-a="dgo" data-w="${esc(d.w)}" data-l="de">${a?`<b style="color:${ARTCOL[a]}">${a}</b> `:''}${esc(d.w)}</button>`;}).join(' ')}</div></div></div>`).join('')}</div>`;}
+  else if(r.mt)h+=`<div class="dl"><b>🇩🇪 In German:</b> ${wordBtn(r.mt)} <span class="small muted">(machine translation)</span></div>`;
+  else h+=`<div class="dl muted">No German translation found.</div>`;
+  return h+`</div>`;}
+function renderRes(c){if(!c)return '';if(c.entries)c={de:c};let h='';
+  const enH=c.en?enCard(c.en):'',deH=c.de?deCard(c.de,c.enFirst&&c.pick?'':(c.en?'Also a German word:':'')):'',pickH=c.pick?deCard(c.pick,'Most common German word for „'+esc(c.q)+'“:'):'';
+  if(c.enFirst)h=enH+pickH+(c.de&&c.de.entries&&c.de.entries.length?`<details class="card"><summary>„${esc(c.q)}“ is also a German word</summary>${deH}</details>`:'');
+  else h=deH+(c.en&&(c.en.trans.length||c.en.mt)?`<details class="card"><summary>„${esc(c.q)}“ is also an English word → German</summary>${enH}</details>`:'');
+  return h;}
+function dSummary(c){if(c.enFirst){const t=(c.en.trans[0]||{de:[]}).de.map(d=>(d.g[0]&&ART[d.g[0]]?ART[d.g[0]]+' ':'')+d.w);
+    return {w:c.q,art:'',en:'→ '+(t.length?t.slice(0,3).join(', '):(c.en.mt||'')),mr:'',pos:'English',lang:'en'};}
+  const res=c.de,e=res.entries[0];let art='',en='',mr='';
+  if(e){const p=e.pos.find(p=>p.genus&&p.genus.length);if(p)art=ART[p.genus[0]]||'';e.pos.forEach(p=>{if(!en&&p.en.length)en=p.en.slice(0,2).join(', ');if(!mr&&p.mr.length)mr=p.mr[0];});}
+  return {w:e?e.title:res.q,art,en:en||res.enMT||'',mr:mr||res.mrMT||'',pos:e&&e.pos[0]?e.pos[0].pos:'',lang:'de'};}
+let dq='',dFilter='';
+async function dictSearch(q,force){q=(q||'').trim();if(!q)return;dq=q;const inp=$('#din');if(inp)inp.value=q;
+  const dir=force||S.dlang||'auto';
+  $('#result').innerHTML=`<div class="card muted">🔎 Looking up „${esc(q)}“…</div>`;
+  let c={q,t:Date.now()};
+  if(dir==='de'||(dir==='auto'&&/[äöüßÄÖÜ]/.test(q))){c.de=await lookup(q);}
+  else if(dir==='en'){const E=await enLookup(q);c.en=E.r;c.enErr=E.err;c.enFirst=true;}
+  else{const [D,E]=await Promise.all([lookup(q),enLookup(q)]);c.de=D;c.en=E.r;c.enErr=E.err;
+    const deFound=D&&D.entries&&D.entries.length,exact=deFound&&D.entries.some(e=>e.title===q),enFound=c.en&&(c.en.trans.length||c.en.mt);
+    c.enFirst=enFound&&(!deFound||!exact);if(!deFound&&!enFound&&c.en&&c.en.pos.length)c.enFirst=true;}
+  if(c.enFirst&&c.en){const first=c.en.trans.length?c.en.trans[0].de[0].w:c.en.mt;if(first){c.pick=await lookup(first);if(c.pick&&(c.pick.notfound||c.pick.offline))c.pick=null;}}
+  const offline=(!c.de||c.de.offline)&&!c.en&&(c.enErr||(c.de&&c.de.offline));
+  const nothing=!offline&&!(c.de&&c.de.entries&&c.de.entries.length)&&!(c.de&&(c.de.enMT||c.de.mrMT))&&!c.en;
+  if(!offline&&!nothing){const s=dSummary(c);S.dict=S.dict.filter(x=>!((x.s.w||'').toLowerCase()===s.w.toLowerCase()&&(x.s.lang||'de')===s.lang)&&x.q.toLowerCase()!==q.toLowerCase());S.dict.unshift({q,t:Date.now(),s,res:c});if(S.dict.length>300)S.dict.length=300;save();}
+  if(mode!=='dict')return;
+  if(offline){const old=S.dict.find(x=>x.q.toLowerCase()===q.toLowerCase()||x.s.w.toLowerCase()===q.toLowerCase());
+    $('#result').innerHTML=old?netHelp(c.enErr||(c.de&&c.de.err)||'')+`<div class="banner">Showing your saved result from ${esc(new Date(old.t).toLocaleDateString())}.</div>`+renderRes(old.res):`<div class="card">${netHelp(c.enErr||(c.de&&c.de.err)||'')}</div>`;renderDHist();return;}
+  if(nothing){$('#result').innerHTML=`<div class="card"><h2>${esc(q)}</h2><p>Not found in German or English. Check the spelling, or try the basic form of the word.</p></div>`;return;}
+  $('#result').innerHTML=renderRes(c);renderDHist();}
+function renderDHist(){const box=$('#dhist');if(!box)return;const f=dFilter.toLowerCase();
+  const L=S.dict.filter(x=>!f||(x.s.w+' '+x.s.en+' '+x.s.mr).toLowerCase().includes(f));
+  $('#dhc').textContent='('+S.dict.length+')';
+  box.innerHTML=L.length?L.map(x=>`<div class="pair"><div style="cursor:pointer" data-a="dshow" data-t="${x.t}">${x.s.lang==='en'?'🇬🇧 ':''}${x.s.art?`<b style="color:${ARTCOL[x.s.art]}">${x.s.art}</b> `:''}<b>${esc(x.s.w)}</b> <span class="muted small">${esc(x.s.pos)}</span><div class="small">${esc(x.s.en)}${x.s.mr?' · '+esc(x.s.mr):''}</div><div class="small muted">${esc(new Date(x.t).toLocaleDateString())}</div></div><button class="sm" data-a="${x.s.lang==='en'?'sayen':'say'}" data-t="${esc(x.s.w)}">🔊</button><button class="sm x" data-a="ddel" data-t="${x.t}">✕</button></div>`).join(''):`<p class="muted small">${S.dict.length?'No matches.':'Words you look up are saved here.'}</p>`;}
+let dConfirm=false;
+ACT.dsearch=()=>dictSearch($('#din').value);
+ACT.dgo=t=>{window.scrollTo(0,0);dictSearch(t.dataset.w,t.dataset.l||'de');};
+ACT.dlang=t=>{S.dlang=t.dataset.l;save();document.querySelectorAll('[data-a=dlang]').forEach(b=>b.classList.toggle('on',b.dataset.l===S.dlang));if($('#din').value.trim())dictSearch($('#din').value);};
+ACT.dshow=t=>{const x=S.dict.find(d=>d.t===+t.dataset.t);if(x){$('#din').value=x.q;$('#result').innerHTML=renderRes(x.res);$('#result').scrollIntoView({behavior:'smooth'});}};
+ACT.ddel=t=>{S.dict=S.dict.filter(d=>d.t!==+t.dataset.t);save();renderDHist();};
+ACT.dclear=t=>{if(!dConfirm){dConfirm=true;t.textContent='Click again to delete all';setTimeout(()=>{dConfirm=false;t.textContent='Delete all';},3500);return;}S.dict=[];dConfirm=false;save();renderDHist();};
+ACT.dcopy=()=>{const t=S.dict.map(x=>(x.s.lang==='en'?'[EN] ':'')+(x.s.art?x.s.art+' ':'')+x.s.w+' - '+x.s.en+(x.s.mr?' - '+x.s.mr:'')).join('\n');try{navigator.clipboard.writeText(t);toast('Copied');}catch(e){toast('Copy failed');}};
+ACT.dbank=t=>{if(addEntry({w:t.dataset.w,m:t.dataset.m,r:[]})){renderBank();toast('Added to your word bank');}else toast('Already in your word bank');};
+function renderDict(){const L=S.dlang||'auto';
+  $('#work').innerHTML=`<h2>📖 Wörterbuch</h2>
+  <div class="chips" style="margin-top:0">${[['auto','🔀 Auto'],['de','🇩🇪 German → English'],['en','🇬🇧 English → German']].map(x=>`<button class="pill ${L===x[0]?'on':''}" data-a="dlang" data-l="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <div class="row"><input type="text" id="din" style="flex:1;min-width:180px" placeholder="German or English word, e.g. Haus, house, gehen" value="${esc(dq)}"><button class="btn" data-a="dsearch">Search</button></div>
+  <p class="small muted">For each word: English &amp; Marathi meaning, article and noun forms, synonyms, the grammar rules for that word, and how to use it when speaking. Data from Wiktionary (Marathi falls back to machine translation). Needs internet – your history works offline.</p>
+  <details style="margin-top:8px" open><summary>🕘 Search history <span class="muted small" id="dhc"></span></summary>
+   <div class="row" style="margin:8px 0"><input type="text" id="dflt" style="flex:1;min-width:140px" placeholder="Filter history…" value="${esc(dFilter)}"><button class="sm" data-a="dcopy">Copy list</button><button class="sm x" data-a="dclear">Delete all</button></div>
+   <div id="dhist" style="max-height:420px;overflow:auto"></div></details>`;
+  $('#din').addEventListener('keydown',e=>{if(e.key==='Enter')ACT.dsearch();});
+  $('#dflt').addEventListener('input',e=>{dFilter=e.target.value;renderDHist();});
+  renderDHist();}
+
+renderBank();renderWork();renderHist();
+if(IN_VIEWER&&/; wv\)/.test(navigator.userAgent))$('#viewerWarn').innerHTML=`<div class="banner">📱 This file is open in an in-app viewer. Internet (dictionary, grammar check), the microphone and saving may not work here. ${HOWTO}</div>`;
+</script>
+</body>
+</html>
