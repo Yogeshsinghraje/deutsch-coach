@@ -259,7 +259,7 @@ async function ltCheck(text){
   if(r.status===429)throw new Error('Too many requests – wait a minute');
   if(!r.ok)throw new Error('Service answered '+r.status);
   const j=await r.json();
-  return j.matches.filter(m=>m.rule.category.id!=='TYPOGRAPHY').map(m=>({off:m.offset,len:m.length,msg:m.message,reps:m.replacements.slice(0,3).map(x=>x.value),cat:m.rule.category.id,rule:m.rule.id,src:'lt'}));}
+  return j.matches.filter(m=>m.rule.category.id!=='TYPOGRAPHY').map(m=>({off:m.offset,len:m.length,msg:m.message,reps:m.replacements.slice(0,3).map(x=>x.value),cat:m.rule.category.id,rule:m.rule.id,src:'lt',unsure:/^(Bitte prüfen|Prüfen Sie|Meinten Sie|Möglicherweise|Eventuell|Möglicher)/.test(m.message)&&m.rule.category.id!=='TYPOS'}));}
 
 /* ================= ANALYSIS ================= */
 let cur={issues:[],text:''};
@@ -273,7 +273,8 @@ function mergeIssues(lt,loc,text){
     if(i.cat==='TYPOS'&&(toks.includes(bad)||S.ignore.includes(bad)))return;all.push(i);});
   all=all.filter(i=>!(i.cat==='TYPOS'&&S.ignore.includes(text.slice(i.off,i.off+i.len).toLowerCase())));
   return all.sort((a,b)=>a.off-b.off);}
-function applyAll(text,issues){let out=text,last=Infinity;issues.slice().sort((a,b)=>b.off-a.off).forEach(i=>{if(!i.reps.length||i.off+i.len>last)return;out=out.slice(0,i.off)+i.reps[0]+out.slice(i.off+i.len);last=i.off;});return out;}
+const sure=i=>i.reps.length===1&&!i.unsure;
+function applyAll(text,issues){let out=text,last=Infinity;issues.slice().sort((a,b)=>b.off-a.off).forEach(i=>{if(!sure(i)||i.off+i.len>last)return;out=out.slice(0,i.off)+i.reps[0]+out.slice(i.off+i.len);last=i.off;});return out;}
 
 function upgrades(text){
   const allow=ALLOW[S.level],cands=[];
@@ -322,10 +323,11 @@ async function check(){
   /* corrections */
   h+=`<div class="card"><h2>❌ Corrections</h2>`;
   if(!issues.length)h+=`<p>${err?'No problems found by the built-in checks.':'No mistakes found. Sehr gut! 🎉'}</p>`;
-  else{if(issues.some(i=>i.reps.length))h+=`<button class="btn" data-a="fixall">✓ Apply all suggested fixes</button>`;
+  else{if(issues.some(sure))h+=`<button class="btn" data-a="fixall">✓ Apply all certain fixes</button>`;
     issues.forEach((i,k)=>{const wrong=text.slice(i.off,i.off+i.len);
       h+=`<div class="issue" id="is${k}"><div class="ctx">${ctxHtml(text,i.off,i.len)}</div>
       ${i.reps.length?`<div class="fix">❌ <mark>${esc(wrong)}</mark> → ✅ ${i.reps.map((r,j)=>`<button class="sm ok" data-a="fix" data-k="${k}" data-j="${j}">${esc(r)||'(remove)'}</button>`).join(' ')}</div>`:`<div class="fix">❌ <mark>${esc(wrong)}</mark> <span class="muted">– rewrite this part yourself</span></div>`}
+      ${i.unsure?'<div class="small" style="margin-top:4px">⚠️ <b>Possible issue</b> – the checker is not sure. Read the sentence again before changing it.</div>':i.reps.length>1?'<div class="small" style="margin-top:4px">👉 <b>Choose the right form yourself</b> – it depends on the gender/case of the noun.</div>':''}
       <div class="why"><b>${esc(CATHINT[i.cat]||i.cat)}.</b> ${esc(i.msg)}</div>
       <div class="row" style="margin-top:6px"><button class="sm x" data-a="ign" data-k="${k}">Ignore</button>${i.cat==='TYPOS'?`<button class="sm x" data-a="ignw" data-k="${k}">Never flag this word</button>`:''}</div></div>`;});}
   h+=`</div>`;
@@ -345,7 +347,8 @@ async function check(){
   /* style */
   if(st.notes.length)h+=`<div class="card"><h2>🧭 Style & structure</h2>${st.notes.map(n=>`<p>${n}</p>`).join('')}</div>`;
   /* corrected text */
-  if(corrected!==text)h+=`<div class="card"><h2>✅ Corrected version</h2><div class="corr">${esc(corrected)}</div><div class="row" style="margin-top:8px"><button class="btn alt" data-a="say" data-t="${esc(corrected)}">🔊 Listen</button><button class="btn alt" data-a="usecorr">Use this text</button></div></div>`;
+  const open=issues.filter(i=>!sure(i));
+  if(corrected!==text||open.length)h+=`<div class="card"><h2>✅ Corrected version</h2><div class="corr">${esc(corrected)}</div>${open.length?`<p class="small" style="margin:8px 0 0"><b>Still to check yourself (${open.length}):</b> ${open.map(i=>`<mark>${esc(text.slice(i.off,i.off+i.len))}</mark>${i.reps.length?' → '+i.reps.map(esc).join(' / '):''}`).join(' · ')}</p>`:''}<div class="row" style="margin-top:8px"><button class="btn alt" data-a="say" data-t="${esc(corrected)}">🔊 Listen</button><button class="btn alt" data-a="usecorr">Use this text</button></div></div>`;
   /* speaking practice */
   if(mode==='speak'){const ss=corrected.split(/(?<=[.!?])\s+/).filter(s=>tokens(s).length>2);
     h+=`<div class="card"><h2>🎤 Say the correct version</h2><p class="small muted">Listen, then repeat each sentence. The percentage shows how many words were recognised.</p>${ss.map((s,k)=>`<div class="pair"><div>${esc(s)}<div id="rp${k}" class="small"></div></div><button class="sm" data-a="say" data-t="${esc(s)}">🔊</button><button class="sm" data-a="say" data-t="${esc(s)}" data-r=".65">🐢</button>${SR?`<button class="sm ok" data-a="rep" data-k="${k}" data-t="${esc(s)}">🎤</button>`:''}</div>`).join('')}</div>`;}
